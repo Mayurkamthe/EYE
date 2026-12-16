@@ -20,7 +20,6 @@ import {
   LogOut,
   Plus,
   Clock,
-  Sparkles,
 } from 'lucide-react-native';
 import { ChatSession } from '../src/types';
 
@@ -98,13 +97,13 @@ export default function HomeScreen() {
             </Text>
           </View>
           <View>
-            <Text style={styles.greetingText}>Hello,</Text>
+            <Text style={styles.greetingText}>Signed in as</Text>
             <Text style={styles.userName}>{user?.displayName || 'User'}</Text>
           </View>
         </View>
 
         <TouchableOpacity style={styles.logoutBtn} onPress={handleSignOut}>
-          <LogOut size={20} color="#94A3B8" />
+          <LogOut size={20} color="#8696A0" />
         </TouchableOpacity>
       </View>
 
@@ -118,49 +117,45 @@ export default function HomeScreen() {
         >
           <View style={styles.bannerGlow}>
             <View style={styles.bannerIconCircle}>
-              <Eye size={32} color="#22D3EE" />
+              <Eye size={32} color="#00A884" />
             </View>
             <View style={styles.bannerTextContainer}>
-              <View style={styles.bannerTagRow}>
-                <Sparkles size={12} color="#22D3EE" />
-                <Text style={styles.bannerTag}>COMPUTER VISION ACTIVE</Text>
-              </View>
-              <Text style={styles.bannerTitle}>Eye Blink Morse</Text>
+              <Text style={styles.bannerTitle}>Write by blinking</Text>
               <Text style={styles.bannerDescription}>
-                Short blink = Dot (•), Long blink = Dash (—). Real-time hands-free communication.
+                Short blink for a dot, long blink for a dash.
               </Text>
             </View>
           </View>
         </TouchableOpacity>
 
-        {/* Recent Conversations Section */}
+        {/* Messages Section */}
         <View style={styles.conversationsHeader}>
-          <Text style={styles.sectionTitle}>Recent Conversations</Text>
+          <Text style={styles.sectionTitle}>Messages</Text>
           <TouchableOpacity
             style={styles.newChatButton}
             onPress={() => router.push('/contacts')}
           >
-            <Plus size={16} color="#22D3EE" />
+            <Plus size={16} color="#00A884" />
             <Text style={styles.newChatText}>New Chat</Text>
           </TouchableOpacity>
         </View>
 
         {isLoadingChats ? (
           <View style={styles.loadingContainer}>
-            <ActivityIndicator size="small" color="#6366F1" />
+            <ActivityIndicator size="small" color="#00A884" />
           </View>
         ) : userChats.length === 0 ? (
           <View style={styles.emptyContainer}>
-            <MessageSquare size={40} color="#334155" />
+            <MessageSquare size={40} color="#3B4A54" />
             <Text style={styles.emptyTitle}>No conversations yet</Text>
             <Text style={styles.emptySubtitle}>
-              Tap "New Chat" or "Contacts" to start communicating via Morse code.
+              Choose a contact to start a chat.
             </Text>
             <TouchableOpacity
               style={styles.browseContactsBtn}
               onPress={() => router.push('/contacts')}
             >
-              <Users size={16} color="#FFF" />
+              <Users size={16} color="#0B141A" />
               <Text style={styles.browseContactsText}>Find Contacts</Text>
             </TouchableOpacity>
           </View>
@@ -178,7 +173,7 @@ export default function HomeScreen() {
       {/* Modern Bottom Navigation Bar */}
       <View style={styles.bottomNav}>
         <TouchableOpacity style={[styles.navItem, styles.navItemActive]} onPress={() => {}}>
-          <MessageSquare size={22} color="#6366F1" />
+          <MessageSquare size={22} color="#00A884" />
           <Text style={[styles.navText, styles.navTextActive]}>Chats</Text>
         </TouchableOpacity>
 
@@ -186,7 +181,7 @@ export default function HomeScreen() {
           style={styles.navItem}
           onPress={() => router.push('/contacts')}
         >
-          <Users size={22} color="#94A3B8" />
+          <Users size={22} color="#8696A0" />
           <Text style={styles.navText}>Contacts</Text>
         </TouchableOpacity>
 
@@ -194,17 +189,15 @@ export default function HomeScreen() {
           style={styles.navItemEye}
           onPress={() => router.push('/eye-detection')}
         >
-          <View style={styles.navEyeCircle}>
-            <Eye size={24} color="#0B1020" />
-          </View>
-          <Text style={[styles.navText, { color: '#22D3EE', marginTop: 4 }]}>Blink</Text>
+          <Eye size={22} color="#8696A0" />
+          <Text style={styles.navText}>Blink</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
           style={styles.navItem}
           onPress={() => router.push('/settings')}
         >
-          <Settings size={22} color="#94A3B8" />
+          <Settings size={22} color="#8696A0" />
           <Text style={styles.navText}>Settings</Text>
         </TouchableOpacity>
       </View>
@@ -215,7 +208,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B1020',
+    backgroundColor: '#0B141A',
   },
   header: {
     flexDirection: 'row',
@@ -224,8 +217,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: Platform.OS === 'android' ? 40 : 12,
     paddingBottom: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255, 255, 255, 0.05)',
+    backgroundColor: '#1F2C34',
   },
   userInfo: {
     flexDirection: 'row',
@@ -236,17 +228,17 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#6366F1',
+    backgroundColor: '#00A884',
     justifyContent: 'center',
     alignItems: 'center',
   },
   userAvatarText: {
-    color: '#FFFFFF',
+    color: '#0B141A',
     fontSize: 18,
     fontWeight: '700',
   },
   greetingText: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontSize: 12,
   },
   userName: {
@@ -257,28 +249,22 @@ const styles = StyleSheet.create({
   logoutBtn: {
     width: 40,
     height: 40,
-    borderRadius: 12,
-    backgroundColor: '#151D32',
+    borderRadius: 8,
+    backgroundColor: '#1F2C34',
     justifyContent: 'center',
     alignItems: 'center',
   },
   content: {
     flex: 1,
-    paddingHorizontal: 18,
+    paddingHorizontal: 0,
     paddingTop: 16,
   },
   eyeBlinkBanner: {
-    backgroundColor: '#151D32',
-    borderRadius: 20,
+    backgroundColor: '#1F2C34',
+    borderRadius: 8,
     padding: 18,
-    borderWidth: 1.5,
-    borderColor: 'rgba(99, 102, 241, 0.4)',
     marginBottom: 20,
-    shadowColor: '#6366F1',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 10,
-    elevation: 4,
+    marginHorizontal: 16,
   },
   bannerGlow: {
     flexDirection: 'row',
@@ -289,11 +275,9 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: 'rgba(34, 211, 238, 0.12)',
+    backgroundColor: '#222D34',
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#22D3EE',
   },
   bannerTextContainer: {
     flex: 1,
@@ -305,18 +289,18 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   bannerTag: {
-    color: '#22D3EE',
+    color: '#00A884',
     fontSize: 10,
-    fontWeight: '800',
+    fontWeight: '700',
     letterSpacing: 0.8,
   },
   bannerTitle: {
     color: '#FFFFFF',
     fontSize: 19,
-    fontWeight: '800',
+    fontWeight: '700',
   },
   bannerDescription: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontSize: 12,
     marginTop: 4,
     lineHeight: 16,
@@ -326,6 +310,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 12,
+    paddingHorizontal: 16,
   },
   sectionTitle: {
     color: '#FFFFFF',
@@ -336,13 +321,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: 'rgba(34, 211, 238, 0.12)',
+    backgroundColor: '#222D34',
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 12,
+    borderRadius: 8,
   },
   newChatText: {
-    color: '#22D3EE',
+    color: '#00A884',
     fontSize: 13,
     fontWeight: '700',
   },
@@ -363,7 +348,7 @@ const styles = StyleSheet.create({
     marginTop: 14,
   },
   emptySubtitle: {
-    color: '#64748B',
+    color: '#8696A0',
     fontSize: 13,
     textAlign: 'center',
     marginTop: 6,
@@ -373,14 +358,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: '#6366F1',
+    backgroundColor: '#00A884',
     paddingHorizontal: 18,
     paddingVertical: 12,
-    borderRadius: 14,
+    borderRadius: 8,
     marginTop: 20,
   },
   browseContactsText: {
-    color: '#FFFFFF',
+    color: '#0B141A',
     fontSize: 14,
     fontWeight: '700',
   },
@@ -388,33 +373,34 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   chatCard: {
-    backgroundColor: '#151D32',
-    borderRadius: 16,
+    backgroundColor: 'transparent',
+    borderRadius: 0,
     padding: 14,
-    marginBottom: 10,
+    marginBottom: 0,
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.04)',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
   },
   chatAvatar: {
     width: 46,
     height: 46,
     borderRadius: 23,
-    backgroundColor: '#1E293B',
-    borderWidth: 1,
-    borderColor: 'rgba(99, 102, 241, 0.3)',
+    backgroundColor: '#2A3942',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 14,
   },
   chatAvatarText: {
-    color: '#22D3EE',
+    color: '#E9EDEF',
     fontSize: 18,
     fontWeight: '700',
   },
   chatInfo: {
     flex: 1,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#222D34',
+    paddingBottom: 10,
   },
   chatHeaderRow: {
     flexDirection: 'row',
@@ -429,23 +415,23 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   chatTime: {
-    color: '#64748B',
+    color: '#8696A0',
     fontSize: 11,
     marginLeft: 8,
   },
   chatLastMessage: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontSize: 13,
   },
   bottomNav: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    backgroundColor: '#151D32',
+    backgroundColor: '#0B141A',
     paddingVertical: 10,
     paddingBottom: Platform.OS === 'ios' ? 24 : 12,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.05)',
+    borderTopColor: '#222D34',
   },
   navItem: {
     alignItems: 'center',
@@ -456,32 +442,18 @@ const styles = StyleSheet.create({
     //
   },
   navText: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontSize: 11,
     fontWeight: '600',
     marginTop: 4,
   },
   navTextActive: {
-    color: '#6366F1',
+    color: '#00A884',
   },
   navItemEye: {
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: -20,
     flex: 1,
-  },
-  navEyeCircle: {
-    width: 50,
-    height: 50,
-    borderRadius: 25,
-    backgroundColor: '#22D3EE',
-    justifyContent: 'center',
-    alignItems: 'center',
-    shadowColor: '#22D3EE',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 6,
-    elevation: 6,
   },
 });
 

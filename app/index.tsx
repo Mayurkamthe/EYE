@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '../src/store/useAuthStore';
-import { Eye, Radio } from 'lucide-react-native';
+import { Eye } from 'lucide-react-native';
 
 export default function SplashScreen() {
   const router = useRouter();
@@ -26,24 +26,16 @@ export default function SplashScreen() {
     <View style={styles.container}>
       <View style={styles.logoContainer}>
         <View style={styles.iconCircle}>
-          <Eye size={48} color="#22D3EE" />
-          <View style={styles.radioIndicator}>
-            <Radio size={20} color="#6366F1" />
-          </View>
+          <Eye size={48} color="#00A884" />
         </View>
 
         <Text style={styles.title}>EyeBlink Morse</Text>
-        <Text style={styles.subtitle}>Real-Time Hands-Free Communication</Text>
-
-        {/* Visual Morse Code Decoration: .... . .-.. .-.. --- (HELLO) */}
-        <View style={styles.morseCodePill}>
-          <Text style={styles.morseDecoration}>••••  •  •—••  •—••  ———</Text>
-        </View>
+        <Text style={styles.subtitle}>Send messages by blinking</Text>
       </View>
 
       <View style={styles.footer}>
-        <ActivityIndicator size="small" color="#6366F1" />
-        <Text style={styles.loadingText}>Initializing Computer Vision & Firebase...</Text>
+        <ActivityIndicator size="small" color="#00A884" />
+        <Text style={styles.loadingText}>Loading</Text>
       </View>
     </View>
   );
@@ -52,7 +44,7 @@ export default function SplashScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B1020',
+    backgroundColor: '#0B141A',
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingVertical: 60,
@@ -67,61 +59,30 @@ const styles = StyleSheet.create({
     width: 110,
     height: 110,
     borderRadius: 55,
-    backgroundColor: '#151D32',
+    backgroundColor: '#1F2C34',
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 2,
-    borderColor: '#6366F1',
     position: 'relative',
     marginBottom: 24,
-    shadowColor: '#6366F1',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 10,
-    elevation: 8,
-  },
-  radioIndicator: {
-    position: 'absolute',
-    top: 4,
-    right: 4,
-    backgroundColor: '#0B1020',
-    borderRadius: 12,
-    padding: 2,
   },
   title: {
     color: '#FFFFFF',
     fontSize: 32,
-    fontWeight: '800',
+    fontWeight: '700',
     letterSpacing: 0.5,
   },
   subtitle: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontSize: 14,
     marginTop: 6,
     textAlign: 'center',
-  },
-  morseCodePill: {
-    marginTop: 20,
-    backgroundColor: 'rgba(99, 102, 241, 0.15)',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: 'rgba(99, 102, 241, 0.3)',
-  },
-  morseDecoration: {
-    color: '#22D3EE',
-    fontFamily: 'monospace',
-    fontSize: 16,
-    fontWeight: '700',
-    letterSpacing: 2,
   },
   footer: {
     alignItems: 'center',
     gap: 12,
   },
   loadingText: {
-    color: '#64748B',
+    color: '#8696A0',
     fontSize: 12,
     fontWeight: '500',
   },

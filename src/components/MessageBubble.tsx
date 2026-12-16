@@ -36,14 +36,14 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isCurrent
             ]}
           >
             {message.inputMethod === 'blink' ? (
-              <Eye size={12} color="#22D3EE" />
+              <Eye size={12} color="#00A884" />
             ) : (
-              <Keyboard size={12} color="#94A3B8" />
+              <Keyboard size={12} color="#8696A0" />
             )}
             <Text
               style={[
                 styles.methodText,
-                { color: message.inputMethod === 'blink' ? '#22D3EE' : '#94A3B8' },
+                { color: message.inputMethod === 'blink' ? '#00A884' : '#8696A0' },
               ]}
             >
               {message.inputMethod === 'blink' ? 'Eye Blink' : 'Manual'}
@@ -68,11 +68,11 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isCurrent
           {isCurrentUser && (
             <View style={styles.statusIcon}>
               {message.status === 'read' ? (
-                <CheckCheck size={14} color="#22D3EE" />
+                <CheckCheck size={14} color="#53BDEB" />
               ) : message.status === 'delivered' ? (
-                <CheckCheck size={14} color="#94A3B8" />
+                <CheckCheck size={14} color="#8696A0" />
               ) : (
-                <Check size={14} color="#94A3B8" />
+                <Check size={14} color="#8696A0" />
               )}
             </View>
           )}
@@ -96,26 +96,17 @@ const styles = StyleSheet.create({
   },
   bubble: {
     maxWidth: '82%',
-    borderRadius: 18,
+    borderRadius: 8,
     paddingHorizontal: 14,
     paddingVertical: 10,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.2,
-    shadowRadius: 2,
   },
   currentUserBubble: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#005C4B',
     borderTopRightRadius: 4,
-    borderWidth: 1,
-    borderColor: 'rgba(99, 102, 241, 0.4)',
   },
   otherUserBubble: {
-    backgroundColor: '#151D32',
+    backgroundColor: '#1F2C34',
     borderTopLeftRadius: 4,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
   },
   badgeRow: {
     flexDirection: 'row',
@@ -130,10 +121,10 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   blinkBadge: {
-    backgroundColor: 'rgba(34, 211, 238, 0.12)',
+    backgroundColor: '#222D34',
   },
   manualBadge: {
-    backgroundColor: 'rgba(148, 163, 184, 0.1)',
+    backgroundColor: '#222D34',
   },
   methodText: {
     fontSize: 10,
@@ -148,16 +139,16 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   morseCodeContainer: {
-    backgroundColor: 'rgba(11, 16, 32, 0.6)',
+    backgroundColor: 'rgba(0, 0, 0, 0.6)',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
     marginTop: 6,
     borderWidth: 1,
-    borderColor: 'rgba(99, 102, 241, 0.2)',
+    borderColor: '#222D34',
   },
   morseCodeText: {
-    color: '#22D3EE',
+    color: '#E9EDEF',
     fontFamily: 'monospace',
     fontSize: 12,
     fontWeight: '700',
@@ -171,7 +162,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   timeText: {
-    color: '#94A3B8',
+    color: '#AEBAC1',
     fontSize: 10,
     fontWeight: '500',
   },

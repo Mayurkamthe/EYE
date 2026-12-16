@@ -53,10 +53,10 @@ export default function LoginScreen() {
         {/* Header Branding */}
         <View style={styles.header}>
           <View style={styles.iconCircle}>
-            <Eye size={36} color="#22D3EE" />
+            <Eye size={36} color="#00A884" />
           </View>
-          <Text style={styles.title}>Welcome Back</Text>
-          <Text style={styles.subtitle}>Sign in to your EyeBlink Morse account</Text>
+          <Text style={styles.title}>Sign in</Text>
+          <Text style={styles.subtitle}>EyeBlink Morse</Text>
         </View>
 
         {/* Error Notification */}
@@ -72,11 +72,11 @@ export default function LoginScreen() {
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Email Address</Text>
             <View style={styles.inputWrapper}>
-              <Mail size={18} color="#64748B" style={styles.inputIcon} />
+              <Mail size={18} color="#8696A0" style={styles.inputIcon} />
               <TextInput
                 style={styles.input}
                 placeholder="name@example.com"
-                placeholderTextColor="#475569"
+                placeholderTextColor="#667781"
                 keyboardType="email-address"
                 autoCapitalize="none"
                 value={email}
@@ -91,11 +91,11 @@ export default function LoginScreen() {
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Password</Text>
             <View style={styles.inputWrapper}>
-              <Lock size={18} color="#64748B" style={styles.inputIcon} />
+              <Lock size={18} color="#8696A0" style={styles.inputIcon} />
               <TextInput
                 style={styles.input}
                 placeholder="••••••••"
-                placeholderTextColor="#475569"
+                placeholderTextColor="#667781"
                 secureTextEntry
                 value={password}
                 onChangeText={(text) => {
@@ -132,11 +132,11 @@ export default function LoginScreen() {
             onPress={handleLogin}
           >
             {isLoading ? (
-              <ActivityIndicator color="#FFFFFF" size="small" />
+              <ActivityIndicator color="#0B141A" size="small" />
             ) : (
               <>
                 <Text style={styles.submitButtonText}>Sign In</Text>
-                <ArrowRight size={18} color="#FFFFFF" />
+                <ArrowRight size={18} color="#0B141A" />
               </>
             )}
           </TouchableOpacity>
@@ -157,7 +157,7 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B1020',
+    backgroundColor: '#0B141A',
   },
   scrollContent: {
     flexGrow: 1,
@@ -172,30 +172,28 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: '#151D32',
+    backgroundColor: '#1F2C34',
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 1.5,
-    borderColor: '#6366F1',
     marginBottom: 16,
   },
   title: {
     color: '#FFFFFF',
     fontSize: 26,
-    fontWeight: '800',
+    fontWeight: '700',
   },
   subtitle: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontSize: 14,
     marginTop: 6,
   },
   errorContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(239, 68, 68, 0.15)',
+    backgroundColor: '#2E1D1D',
     borderWidth: 1,
-    borderColor: 'rgba(239, 68, 68, 0.4)',
-    borderRadius: 12,
+    borderColor: '#2E1D1D',
+    borderRadius: 8,
     padding: 12,
     marginBottom: 20,
     gap: 8,
@@ -213,17 +211,17 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   label: {
-    color: '#E2E8F0',
+    color: '#E9EDEF',
     fontSize: 13,
     fontWeight: '600',
   },
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#151D32',
-    borderRadius: 14,
+    backgroundColor: '#1F2C34',
+    borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
+    borderColor: '#222D34',
     paddingHorizontal: 14,
   },
   inputIcon: {
@@ -239,7 +237,7 @@ const styles = StyleSheet.create({
     marginVertical: 4,
   },
   demoFillLabel: {
-    color: '#64748B',
+    color: '#8696A0',
     fontSize: 11,
     fontWeight: '600',
     marginBottom: 6,
@@ -249,21 +247,21 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   demoChip: {
-    backgroundColor: 'rgba(99, 102, 241, 0.15)',
+    backgroundColor: '#222D34',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(99, 102, 241, 0.3)',
+    borderColor: '#222D34',
   },
   demoChipText: {
-    color: '#22D3EE',
+    color: '#00A884',
     fontSize: 12,
     fontWeight: '600',
   },
   submitButton: {
-    backgroundColor: '#6366F1',
-    borderRadius: 14,
+    backgroundColor: '#00A884',
+    borderRadius: 8,
     paddingVertical: 15,
     flexDirection: 'row',
     justifyContent: 'center',
@@ -275,7 +273,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   submitButtonText: {
-    color: '#FFFFFF',
+    color: '#0B141A',
     fontSize: 16,
     fontWeight: '700',
   },
@@ -286,11 +284,11 @@ const styles = StyleSheet.create({
     marginTop: 28,
   },
   footerText: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontSize: 14,
   },
   registerLink: {
-    color: '#22D3EE',
+    color: '#00A884',
     fontSize: 14,
     fontWeight: '700',
   },

@@ -23,14 +23,14 @@ export default function RootLayout() {
       <Stack
         screenOptions={{
           headerStyle: {
-            backgroundColor: '#0B1020',
+            backgroundColor: '#1F2C34',
           },
           headerTintColor: '#FFFFFF',
           headerTitleStyle: {
             fontWeight: '700',
           },
           contentStyle: {
-            backgroundColor: '#0B1020',
+            backgroundColor: '#0B141A',
           },
           animation: 'fade',
         }}
@@ -58,7 +58,7 @@ export default function RootLayout() {
           name="eye-detection"
           options={{
             headerShown: true,
-            title: 'Eye Blink Morse Terminal',
+            title: 'Eye mode',
             headerBackTitle: 'Chat',
           }}
         />
@@ -66,7 +66,7 @@ export default function RootLayout() {
           name="settings"
           options={{
             headerShown: true,
-            title: 'Settings & Calibration',
+            title: 'Settings',
           }}
         />
       </Stack>
@@ -77,6 +77,6 @@ export default function RootLayout() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B1020',
+    backgroundColor: '#0B141A',
   },
 });

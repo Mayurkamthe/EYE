@@ -56,17 +56,17 @@ export default function ContactsScreen() {
     <View style={styles.container}>
       {/* Search Input Bar */}
       <View style={styles.searchBarContainer}>
-        <Search size={18} color="#64748B" style={styles.searchIcon} />
+        <Search size={18} color="#8696A0" style={styles.searchIcon} />
         <TextInput
           style={styles.searchInput}
           placeholder="Search registered contacts..."
-          placeholderTextColor="#475569"
+          placeholderTextColor="#667781"
           value={searchQuery}
           onChangeText={handleSearchChange}
         />
         {searchQuery.length > 0 && (
           <TouchableOpacity onPress={handleClearSearch} style={styles.clearBtn}>
-            <X size={16} color="#94A3B8" />
+            <X size={16} color="#8696A0" />
           </TouchableOpacity>
         )}
       </View>
@@ -74,12 +74,12 @@ export default function ContactsScreen() {
       {/* Contacts List */}
       {loading ? (
         <View style={styles.centerContainer}>
-          <ActivityIndicator size="large" color="#6366F1" />
+          <ActivityIndicator size="large" color="#00A884" />
           <Text style={styles.loadingText}>Searching contacts...</Text>
         </View>
       ) : contacts.length === 0 ? (
         <View style={styles.centerContainer}>
-          <Users size={44} color="#334155" />
+          <Users size={44} color="#3B4A54" />
           <Text style={styles.emptyTitle}>No contacts found</Text>
           <Text style={styles.emptySubtitle}>
             {searchQuery
@@ -109,18 +109,18 @@ export default function ContactsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B1020',
+    backgroundColor: '#0B141A',
     paddingHorizontal: 16,
     paddingTop: 12,
   },
   searchBarContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#151D32',
-    borderRadius: 14,
+    backgroundColor: '#1F2C34',
+    borderRadius: 8,
     paddingHorizontal: 14,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
+    borderColor: '#222D34',
     marginBottom: 16,
   },
   searchIcon: {
@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   loadingText: {
-    color: '#94A3B8',
+    color: '#8696A0',
     marginTop: 12,
     fontSize: 14,
   },
@@ -156,7 +156,7 @@ const styles = StyleSheet.create({
     marginTop: 14,
   },
   emptySubtitle: {
-    color: '#64748B',
+    color: '#8696A0',
     fontSize: 13,
     textAlign: 'center',
     marginTop: 6,

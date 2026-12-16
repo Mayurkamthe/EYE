@@ -172,13 +172,13 @@ export default function EyeDetectionScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B1020',
+    backgroundColor: '#0B141A',
   },
   toast: {
     position: 'absolute',
     top: 50,
     alignSelf: 'center',
-    backgroundColor: '#151D32',
+    backgroundColor: '#1F2C34',
     borderWidth: 1,
     borderColor: '#22C55E',
     flexDirection: 'row',
@@ -186,12 +186,7 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 16,
     paddingVertical: 10,
-    borderRadius: 20,
-    shadowColor: '#22C55E',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 8,
+    borderRadius: 8,
     zIndex: 99,
   },
   toastText: {
@@ -205,7 +200,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalCard: {
-    backgroundColor: '#151D32',
+    backgroundColor: '#1F2C34',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     padding: 20,
@@ -223,7 +218,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   closeBtn: {
-    color: '#22D3EE',
+    color: '#00A884',
     fontSize: 14,
     fontWeight: '600',
   },
@@ -232,19 +227,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   emptyText: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontSize: 14,
     textAlign: 'center',
     marginBottom: 16,
   },
   goContactsBtn: {
-    backgroundColor: '#6366F1',
+    backgroundColor: '#00A884',
     paddingHorizontal: 20,
     paddingVertical: 10,
-    borderRadius: 12,
+    borderRadius: 8,
   },
   goContactsBtnText: {
-    color: '#FFFFFF',
+    color: '#0B141A',
     fontWeight: '700',
     fontSize: 14,
   },

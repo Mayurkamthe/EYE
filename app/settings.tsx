@@ -132,11 +132,11 @@ export default function SettingsScreen() {
       {/* Calibration Banner Card */}
       <View style={styles.card}>
         <View style={styles.cardHeader}>
-          <Eye size={20} color="#22D3EE" />
+          <Eye size={20} color="#00A884" />
           <Text style={styles.cardTitle}>Automatic Eye Calibration</Text>
         </View>
         <Text style={styles.cardDesc}>
-          Calibrate your normal eye resting state and intentional blink to optimize the computer vision threshold.
+          Calibrate your normal eye resting state and intentional blink to set the detection threshold.
         </Text>
         {calibrationResult && (
           <View style={styles.calResultBox}>
@@ -148,7 +148,7 @@ export default function SettingsScreen() {
           </View>
         )}
         <TouchableOpacity style={styles.calibrateButton} onPress={startCalibration}>
-          <Sliders size={18} color="#FFFFFF" />
+          <Sliders size={18} color="#0B141A" />
           <Text style={styles.calibrateButtonText}>Run Eye Calibration</Text>
         </TouchableOpacity>
       </View>
@@ -156,7 +156,7 @@ export default function SettingsScreen() {
       {/* Configurable Thresholds Card */}
       <View style={styles.card}>
         <View style={styles.cardHeader}>
-          <Sliders size={20} color="#6366F1" />
+          <Sliders size={20} color="#00A884" />
           <Text style={styles.cardTitle}>Blink Timing Thresholds (ms)</Text>
         </View>
 
@@ -242,8 +242,8 @@ export default function SettingsScreen() {
       {/* Python ML Backend Service Card */}
       <View style={styles.card}>
         <View style={styles.cardHeader}>
-          <Cpu size={20} color="#22D3EE" />
-          <Text style={styles.cardTitle}>Python ML Computer Vision Service</Text>
+          <Cpu size={20} color="#00A884" />
+          <Text style={styles.cardTitle}>Detection server</Text>
         </View>
         <Text style={styles.cardDesc}>
           Connects the front camera frame stream to the FastAPI + MediaPipe + Random Forest ML service over WebSocket.
@@ -258,7 +258,7 @@ export default function SettingsScreen() {
             value={pyUrl}
             onChangeText={setPyUrl}
             placeholder="ws://10.0.2.2:8765/ws/blink"
-            placeholderTextColor="#64748B"
+            placeholderTextColor="#8696A0"
           />
           <Text style={styles.helperText}>
             • Android Emulator: ws://10.0.2.2:8765/ws/blink{'\n'}
@@ -273,9 +273,9 @@ export default function SettingsScreen() {
           disabled={isTestingPy}
         >
           {isTestingPy ? (
-            <RefreshCw size={16} color="#FFFFFF" />
+            <RefreshCw size={16} color="#0B141A" />
           ) : (
-            <CheckCircle2 size={16} color="#FFFFFF" />
+            <CheckCircle2 size={16} color="#0B141A" />
           )}
           <Text style={styles.testBtnText}>
             {isTestingPy ? 'Testing Connection...' : 'Test ML Connection'}
@@ -298,7 +298,7 @@ export default function SettingsScreen() {
           <Switch
             value={settings.vibrateFeedback}
             onValueChange={(val) => settings.updateSetting('vibrateFeedback', val)}
-            thumbColor={settings.vibrateFeedback ? '#22D3EE' : '#64748B'}
+            thumbColor={settings.vibrateFeedback ? '#00A884' : '#8696A0'}
           />
         </View>
 
@@ -310,7 +310,7 @@ export default function SettingsScreen() {
           <Switch
             value={settings.soundFeedback}
             onValueChange={(val) => settings.updateSetting('soundFeedback', val)}
-            thumbColor={settings.soundFeedback ? '#22D3EE' : '#64748B'}
+            thumbColor={settings.soundFeedback ? '#00A884' : '#8696A0'}
           />
         </View>
       </View>
@@ -327,7 +327,7 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B1020',
+    backgroundColor: '#0B141A',
   },
   content: {
     padding: 16,
@@ -335,11 +335,11 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   card: {
-    backgroundColor: '#151D32',
-    borderRadius: 18,
+    backgroundColor: '#1F2C34',
+    borderRadius: 8,
     padding: 18,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.05)',
+    borderColor: '#222D34',
   },
   cardHeader: {
     flexDirection: 'row',
@@ -353,21 +353,21 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   cardDesc: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontSize: 13,
     lineHeight: 18,
     marginBottom: 14,
   },
   calResultBox: {
-    backgroundColor: '#0B1020',
+    backgroundColor: '#0B141A',
     padding: 10,
-    borderRadius: 10,
+    borderRadius: 8,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: 'rgba(34, 211, 238, 0.2)',
+    borderColor: '#222D34',
   },
   calResultText: {
-    color: '#22D3EE',
+    color: '#00A884',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -376,12 +376,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#6366F1',
+    backgroundColor: '#00A884',
     paddingVertical: 12,
-    borderRadius: 12,
+    borderRadius: 8,
   },
   calibrateButtonText: {
-    color: '#FFFFFF',
+    color: '#0B141A',
     fontWeight: '700',
     fontSize: 14,
   },
@@ -397,35 +397,35 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   inputLabel: {
-    color: '#E2E8F0',
+    color: '#E9EDEF',
     fontSize: 12,
     fontWeight: '600',
     marginBottom: 6,
   },
   input: {
-    backgroundColor: '#0B1020',
-    borderRadius: 10,
+    backgroundColor: '#0B141A',
+    borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 10,
     color: '#FFFFFF',
     fontSize: 14,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
+    borderColor: '#222D34',
   },
   helperText: {
-    color: '#64748B',
+    color: '#8696A0',
     fontSize: 11,
     marginTop: 4,
   },
   saveBtn: {
     backgroundColor: '#22C55E',
-    borderRadius: 12,
+    borderRadius: 8,
     paddingVertical: 12,
     alignItems: 'center',
     marginTop: 6,
   },
   saveBtnText: {
-    color: '#FFFFFF',
+    color: '#0B141A',
     fontWeight: '700',
     fontSize: 14,
   },
@@ -434,13 +434,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#6366F1',
-    borderRadius: 12,
+    backgroundColor: '#00A884',
+    borderRadius: 8,
     paddingVertical: 12,
     marginTop: 4,
   },
   testBtnText: {
-    color: '#FFFFFF',
+    color: '#0B141A',
     fontWeight: '700',
     fontSize: 14,
   },
@@ -450,7 +450,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(255, 255, 255, 0.04)',
+    borderBottomColor: '#222D34',
   },
   switchInfo: {
     flex: 1,
@@ -462,7 +462,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   switchSubtitle: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontSize: 12,
     marginTop: 2,
   },

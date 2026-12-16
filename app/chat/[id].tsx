@@ -93,7 +93,7 @@ export default function ChatScreen() {
       <Stack.Screen
         options={{
           headerShown: true,
-          headerStyle: { backgroundColor: '#0B1020' },
+          headerStyle: { backgroundColor: '#1F2C34' },
           headerTintColor: '#FFFFFF',
           headerTitle: () => (
             <View style={styles.headerTitleContainer}>
@@ -104,7 +104,7 @@ export default function ChatScreen() {
                 <View
                   style={[
                     styles.presenceDot,
-                    { backgroundColor: recipientOnline ? '#22C55E' : '#64748B' },
+                    { backgroundColor: recipientOnline ? '#22C55E' : '#8696A0' },
                   ]}
                 />
                 <Text style={styles.presenceText}>
@@ -119,7 +119,7 @@ export default function ChatScreen() {
               onPress={handleOpenEyeMode}
               activeOpacity={0.7}
             >
-              <Eye size={18} color="#22D3EE" />
+              <Eye size={18} color="#00A884" />
               <Text style={styles.eyeModeHeaderText}>Eye Mode</Text>
             </TouchableOpacity>
           ),
@@ -129,19 +129,19 @@ export default function ChatScreen() {
       {/* Messages List Area */}
       {isLoadingMessages ? (
         <View style={styles.centerContainer}>
-          <ActivityIndicator size="large" color="#6366F1" />
+          <ActivityIndicator size="large" color="#00A884" />
         </View>
       ) : messages.length === 0 ? (
         <View style={styles.emptyContainer}>
           <View style={styles.emptyIconCircle}>
-            <Eye size={36} color="#22D3EE" />
+            <Eye size={36} color="#00A884" />
           </View>
-          <Text style={styles.emptyTitle}>Start Morse Conversation</Text>
+          <Text style={styles.emptyTitle}>No messages yet</Text>
           <Text style={styles.emptySubtitle}>
             Use your camera to blink messages in Morse code, or type below with the keyboard.
           </Text>
           <TouchableOpacity style={styles.startBlinkButton} onPress={handleOpenEyeMode}>
-            <Eye size={18} color="#0B1020" />
+            <Eye size={18} color="#0B141A" />
             <Text style={styles.startBlinkButtonText}>Open Eye Blink Mode</Text>
           </TouchableOpacity>
         </View>
@@ -173,7 +173,7 @@ export default function ChatScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B1020',
+    backgroundColor: '#0B141A',
   },
   headerTitleContainer: {
     justifyContent: 'center',
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     borderRadius: 3.5,
   },
   presenceText: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontSize: 11,
     fontWeight: '500',
   },
@@ -203,15 +203,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: 'rgba(34, 211, 238, 0.15)',
+    backgroundColor: '#222D34',
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 12,
+    borderRadius: 8,
     borderWidth: 1,
-    borderColor: 'rgba(34, 211, 238, 0.4)',
+    borderColor: '#222D34',
   },
   eyeModeHeaderText: {
-    color: '#22D3EE',
+    color: '#00A884',
     fontWeight: '700',
     fontSize: 12,
   },
@@ -230,11 +230,9 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: '#151D32',
+    backgroundColor: '#1F2C34',
     justifyContent: 'center',
     alignItems: 'center',
-    borderWidth: 1.5,
-    borderColor: '#6366F1',
     marginBottom: 16,
   },
   emptyTitle: {
@@ -243,7 +241,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   emptySubtitle: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontSize: 13,
     textAlign: 'center',
     marginTop: 6,
@@ -253,15 +251,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: '#22D3EE',
+    backgroundColor: '#00A884',
     paddingHorizontal: 20,
     paddingVertical: 12,
-    borderRadius: 14,
+    borderRadius: 8,
     marginTop: 20,
   },
   startBlinkButtonText: {
-    color: '#0B1020',
-    fontWeight: '800',
+    color: '#0B141A',
+    fontWeight: '700',
     fontSize: 14,
   },
   messagesList: {

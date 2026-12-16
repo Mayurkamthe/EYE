@@ -26,7 +26,7 @@ export const ContactCard: React.FC<ContactCardProps> = ({
         <View
           style={[
             styles.onlineBadge,
-            { backgroundColor: isOnline ? '#22C55E' : '#64748B' },
+            { backgroundColor: isOnline ? '#22C55E' : '#8696A0' },
           ]}
         />
       </View>
@@ -39,14 +39,14 @@ export const ContactCard: React.FC<ContactCardProps> = ({
         <Text style={styles.email} numberOfLines={1}>
           {contact.email}
         </Text>
-        <Text style={[styles.statusText, { color: isOnline ? '#22C55E' : '#64748B' }]}>
+        <Text style={[styles.statusText, { color: isOnline ? '#22C55E' : '#8696A0' }]}>
           {isOnline ? 'Online now' : 'Offline'}
         </Text>
       </View>
 
       {/* Start Chat Action Button */}
       <View style={styles.actionButton}>
-        <MessageSquare size={18} color="#6366F1" />
+        <MessageSquare size={18} color="#00A884" />
       </View>
     </TouchableOpacity>
   );
@@ -54,14 +54,14 @@ export const ContactCard: React.FC<ContactCardProps> = ({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#151D32',
-    borderRadius: 16,
+    backgroundColor: '#1F2C34',
+    borderRadius: 8,
     padding: 14,
     marginVertical: 6,
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.05)',
+    borderColor: '#222D34',
   },
   avatarContainer: {
     position: 'relative',
@@ -71,12 +71,12 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#6366F1',
+    backgroundColor: '#00A884',
     justifyContent: 'center',
     alignItems: 'center',
   },
   avatarText: {
-    color: '#FFFFFF',
+    color: '#0B141A',
     fontSize: 20,
     fontWeight: '700',
   },
@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
     height: 14,
     borderRadius: 7,
     borderWidth: 2,
-    borderColor: '#151D32',
+    borderColor: '#1F2C34',
   },
   infoContainer: {
     flex: 1,
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   email: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontSize: 13,
     marginBottom: 2,
   },
@@ -111,8 +111,8 @@ const styles = StyleSheet.create({
   actionButton: {
     width: 38,
     height: 38,
-    borderRadius: 12,
-    backgroundColor: 'rgba(99, 102, 241, 0.12)',
+    borderRadius: 8,
+    backgroundColor: '#222D34',
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 8,

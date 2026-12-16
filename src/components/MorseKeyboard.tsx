@@ -107,7 +107,7 @@ export const MorseKeyboard: React.FC<MorseKeyboardProps> = ({
           onPress={onOpenEyeMode}
           accessibilityLabel="Switch to Eye Blink Detection"
         >
-          <Eye size={20} color="#22D3EE" />
+          <Eye size={20} color="#00A884" />
         </TouchableOpacity>
 
         {/* Toggle Manual Keyboard vs Morse Keypad */}
@@ -125,7 +125,7 @@ export const MorseKeyboard: React.FC<MorseKeyboardProps> = ({
           <TextInput
             style={styles.input}
             placeholder="Type message or switch to Eye..."
-            placeholderTextColor="#64748B"
+            placeholderTextColor="#8696A0"
             value={inputText}
             onChangeText={setInputText}
             editable={!disabled}
@@ -155,7 +155,7 @@ export const MorseKeyboard: React.FC<MorseKeyboardProps> = ({
           }
           onPress={handleSend}
         >
-          <Send size={18} color="#FFFFFF" />
+          <Send size={18} color="#0B141A" />
         </TouchableOpacity>
       </View>
     </View>
@@ -164,32 +164,32 @@ export const MorseKeyboard: React.FC<MorseKeyboardProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#151D32',
+    backgroundColor: '#1F2C34',
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255, 255, 255, 0.08)',
+    borderTopColor: '#222D34',
     paddingBottom: Platform.OS === 'ios' ? 24 : 10,
     paddingTop: 8,
     paddingHorizontal: 12,
   },
   morseModeHeader: {
-    backgroundColor: '#0B1020',
-    borderRadius: 14,
+    backgroundColor: '#0B141A',
+    borderRadius: 8,
     padding: 10,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: 'rgba(99, 102, 241, 0.3)',
+    borderColor: '#222D34',
   },
   morsePreviewContainer: {
     marginBottom: 8,
   },
   morsePreviewLabel: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontSize: 10,
     fontWeight: '600',
     textTransform: 'uppercase',
   },
   morseBufferText: {
-    color: '#22D3EE',
+    color: '#00A884',
     fontSize: 18,
     fontWeight: '700',
     fontFamily: 'monospace',
@@ -213,40 +213,40 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   dotKey: {
-    backgroundColor: 'rgba(34, 211, 238, 0.2)',
+    backgroundColor: '#222D34',
     borderWidth: 1,
-    borderColor: '#22D3EE',
+    borderColor: '#00A884',
   },
   dotKeyText: {
-    color: '#22D3EE',
-    fontWeight: '800',
+    color: '#00A884',
+    fontWeight: '700',
     fontSize: 13,
   },
   dashKey: {
-    backgroundColor: 'rgba(99, 102, 241, 0.2)',
+    backgroundColor: '#222D34',
     borderWidth: 1,
-    borderColor: '#6366F1',
+    borderColor: '#00A884',
   },
   dashKeyText: {
-    color: '#6366F1',
-    fontWeight: '800',
+    color: '#00A884',
+    fontWeight: '700',
     fontSize: 13,
   },
   letterGapKey: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#2A3942',
     borderWidth: 1,
-    borderColor: '#475569',
+    borderColor: '#667781',
   },
   gapKeyText: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontWeight: '700',
     fontSize: 11,
   },
   bkspKey: {
     flex: 0.7,
-    backgroundColor: '#1E293B',
+    backgroundColor: '#2A3942',
     borderWidth: 1,
-    borderColor: 'rgba(239, 68, 68, 0.4)',
+    borderColor: '#2E1D1D',
   },
   inputBar: {
     flexDirection: 'row',
@@ -257,44 +257,44 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 21,
-    backgroundColor: 'rgba(34, 211, 238, 0.15)',
+    backgroundColor: '#222D34',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(34, 211, 238, 0.4)',
+    borderColor: '#222D34',
   },
   modeToggle: {
     width: 38,
     height: 38,
-    borderRadius: 10,
-    backgroundColor: '#0B1020',
+    borderRadius: 8,
+    backgroundColor: '#0B141A',
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderColor: '#222D34',
   },
   modeToggleActive: {
-    borderColor: '#6366F1',
-    backgroundColor: 'rgba(99, 102, 241, 0.2)',
+    borderColor: '#00A884',
+    backgroundColor: '#222D34',
   },
   modeToggleText: {
-    color: '#94A3B8',
+    color: '#8696A0',
     fontWeight: '700',
     fontSize: 12,
   },
   modeToggleTextActive: {
-    color: '#6366F1',
+    color: '#00A884',
   },
   input: {
     flex: 1,
-    backgroundColor: '#0B1020',
-    borderRadius: 14,
+    backgroundColor: '#0B141A',
+    borderRadius: 8,
     paddingHorizontal: 14,
     paddingVertical: 10,
     color: '#FFFFFF',
     fontSize: 15,
     borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
+    borderColor: '#222D34',
   },
   morseActiveInputFiller: {
     flex: 1,
@@ -302,7 +302,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   morseActiveNotice: {
-    color: '#64748B',
+    color: '#8696A0',
     fontSize: 13,
     fontStyle: 'italic',
   },
@@ -310,12 +310,12 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 21,
-    backgroundColor: '#6366F1',
+    backgroundColor: '#00A884',
     justifyContent: 'center',
     alignItems: 'center',
   },
   sendButtonDisabled: {
-    backgroundColor: '#334155',
+    backgroundColor: '#3B4A54',
     opacity: 0.5,
   },
 });
