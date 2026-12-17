@@ -1,5 +1,7 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { initializeAuth, inMemoryPersistence, Auth } from 'firebase/auth';
+import * as firebaseAuth from 'firebase/auth';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 import { getFirestore } from 'firebase/firestore';
 import { getDatabase } from 'firebase/database';
 
@@ -18,15 +20,22 @@ const firebaseConfig = {
 // Initialize Firebase App singleton
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 
-// Initialize Auth
-let auth: Auth;
-try {
-  auth = initializeAuth(app, {
-    persistence: inMemoryPersistence,
-  });
-} catch {
-  // If already initialized
-  auth = (app as any).auth ? (app as any).auth() : initializeAuth(app);
+// Initialize Auth so the session survives app restarts.
+// getReactNativePersistence only exists in the React Native build and is
+// missing from the default type definitions, hence the cast.
+const { getAuth, initializeAuth, getReactNativePersistence } = firebaseAuth as typeof firebaseAuth & {
+  getReactNativePersistence: (storage: typeof AsyncStorage) => firebaseAuth.Persistence;
+};
+
+let auth: firebaseAuth.Auth;
+if (Platform.OS === 'web') {
+  auth = getAuth(app); // the browser default already persists
+} else {
+  try {
+    auth = initializeAuth(app, { persistence: getReactNativePersistence(AsyncStorage) });
+  } catch {
+    auth = getAuth(app); // already initialized (fast refresh)
+  }
 }
 
 // Initialize Cloud Firestore
