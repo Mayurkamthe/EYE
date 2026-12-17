@@ -6,10 +6,12 @@ import {
   TouchableOpacity,
   Platform,
   Vibration,
+  Linking,
   ActivityIndicator,
   Pressable,
 } from 'react-native';
 import { WebView } from 'react-native-webview';
+import { useCameraPermissions } from 'expo-camera';
 import { CameraPreview } from './CameraPreview';
 import { useBlinkStore } from '../store/useBlinkStore';
 import { useSettingsStore } from '../store/useSettingsStore';
@@ -45,7 +47,11 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
   const webViewRef = useRef<WebView>(null);
   const [visionLoaded, setVisionLoaded] = useState(false);
   const [pipelineError, setPipelineError] = useState<string | null>(null);
-  const [cameraMode, setCameraMode] = useState<'native' | 'mediapipe' | 'python_ml'>('native');
+  const [cameraMode, setCameraMode] = useState<'native' | 'mediapipe' | 'python_ml'>(
+    // react-native-webview has no web build, so web keeps the manual button.
+    Platform.OS === 'web' ? 'native' : 'mediapipe'
+  );
+  const [permission, requestPermission] = useCameraPermissions();
   const [pythonStatus, setPythonStatus] = useState<'disconnected' | 'connecting' | 'connected' | 'error'>('disconnected');
   const [pythonModelMethod, setPythonModelMethod] = useState<string>('ML Model');
   const pythonWsRef = useRef<WebSocket | null>(null);
@@ -86,6 +92,12 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
     vibrateFeedback,
     pythonServiceUrl,
   } = useSettingsStore();
+
+  useEffect(() => {
+    if (cameraMode === 'mediapipe' && permission && !permission.granted && permission.canAskAgain) {
+      requestPermission();
+    }
+  }, [cameraMode, permission?.granted]);
 
   // Press-and-hold timer for manual blink simulation on native camera view
   const pressStartRef = useRef<number>(0);
@@ -239,14 +251,11 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
         setPipelineError(null);
       } else if (data.type === 'METRICS') {
         processMetrics(data.ear, data.faceDetected);
-      } else if (data.type === 'FALLBACK_TO_NATIVE') {
+      } else if (data.type === 'FALLBACK_TO_NATIVE' || data.type === 'ERROR') {
+        const reason = data.reason || data.message || 'Unknown error';
+        console.warn('MediaPipe unavailable:', reason);
+        setPipelineError(reason);
         setCameraMode('native');
-        setVisionLoaded(true);
-      } else if (data.type === 'ERROR') {
-        console.warn('MediaPipe notice:', data.message);
-        // Seamlessly switch to native camera view if WebView getUserMedia is restricted
-        setCameraMode('native');
-        setVisionLoaded(true);
       }
     } catch (err) {
       console.warn('Invalid message from MediaPipe runner:', err);
@@ -327,26 +336,25 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
           return;
         }
 
-        const { FaceLandmarker, FilesetResolver } = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14');
+        const { FaceLandmarker, FilesetResolver } = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
 
         const filesetResolver = await FilesetResolver.forVisionTasks(
           'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
         );
 
-        const faceLandmarker = await FaceLandmarker.createFromOptions(filesetResolver, {
+        const createLandmarker = (delegate) => FaceLandmarker.createFromOptions(filesetResolver, {
           baseOptions: {
             modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
-            delegate: 'GPU',
+            delegate,
           },
           outputFaceBlendshapes: true,
           runningMode: 'VIDEO',
           numFaces: 1,
         });
+        // Some Android WebViews have no usable GPU delegate.
+        const faceLandmarker = await createLandmarker('GPU').catch(() => createLandmarker('CPU'));
 
         const video = document.getElementById('webcam');
-        video.srcObject = stream;
-        video.play();
-
         video.addEventListener('loadeddata', () => {
           statusEl.innerText = 'MediaPipe Active';
           post('READY');
@@ -374,6 +382,8 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
           }
           loop();
         });
+        video.srcObject = stream;
+        video.play();
       } catch (err) {
         console.warn('Vision init caught error:', err);
         post('FALLBACK_TO_NATIVE', { message: err.message });
@@ -416,7 +426,16 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
     <View style={styles.container}>
       {/* Front Camera View Box */}
       <View style={styles.cameraBox}>
-        {cameraMode !== 'mediapipe' ? (
+        {cameraMode === 'mediapipe' && !permission?.granted ? (
+          <View style={styles.permissionBox}>
+            <Text style={styles.permissionText}>Camera access is needed to detect blinks.</Text>
+            <TouchableOpacity
+              onPress={() => (permission?.canAskAgain === false ? Linking.openSettings() : requestPermission())}
+            >
+              <Text style={styles.permissionLink}>Allow camera</Text>
+            </TouchableOpacity>
+          </View>
+        ) : cameraMode !== 'mediapipe' ? (
           <CameraPreview facing="front" cameraRef={cameraRef}>
             {/* Native reticle and overlay rendered inside native CameraPreview */}
             <View style={styles.nativeCameraOverlay}>
@@ -465,7 +484,7 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
                   onPressIn={handleNativeBlinkPressIn}
                   onPressOut={handleNativeBlinkPressOut}
                 >
-                  <Eye size={20} color={isEyeClosed ? '#008069' : '#008069'} />
+                  <Eye size={20} color="#FFFFFF" />
                   <Text style={styles.blinkTriggerText}>
                     {isEyeClosed
                       ? `BLINKING (${blinkDurationMs}ms)...`
@@ -577,6 +596,12 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
             </TouchableOpacity>
           </View>
         </View>
+
+        {pipelineError && cameraMode === 'native' && (
+          <Text style={styles.pipelineErrorText}>
+            Blink detection could not start ({pipelineError}). Use the hold button.
+          </Text>
+        )}
 
         {/* Calibration Banner if Active */}
         {isCalibrating && (
@@ -710,6 +735,32 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
 };
 
 const styles = StyleSheet.create({
+  permissionBox: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 24,
+    gap: 12,
+  },
+  permissionText: {
+    color: '#111B21',
+    textAlign: 'center',
+  },
+  permissionLink: {
+    color: '#008069',
+    fontWeight: '700',
+  },
+  pipelineErrorText: {
+    position: 'absolute',
+    top: 52,
+    left: 12,
+    right: 12,
+    padding: 8,
+    borderRadius: 8,
+    backgroundColor: '#FDE7E7',
+    color: '#111B21',
+    fontSize: 12,
+  },
   container: {
     flex: 1,
     backgroundColor: '#FFFFFF',
@@ -825,7 +876,7 @@ const styles = StyleSheet.create({
     borderColor: '#E9EDEF',
   },
   pythonStatusPillText: {
-    color: '#111B21',
+    color: '#FFFFFF',
     fontSize: 11,
     fontWeight: '600',
   },
@@ -849,7 +900,7 @@ const styles = StyleSheet.create({
     borderColor: '#008069',
   },
   blinkTriggerText: {
-    color: '#111B21',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 13,
   },
