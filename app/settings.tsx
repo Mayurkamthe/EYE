@@ -109,6 +109,14 @@ export default function SettingsScreen() {
       return;
     }
 
+    if (!(sMin > 0 && sMin < sMax && sMax < lMin && lMin < lMax && lGap > 0 && wGap > lGap && eThresh > 0 && eThresh < 1)) {
+      Alert.alert(
+        'Invalid Input',
+        'Short min < short max < long min < long max, word gap above letter gap, and threshold between 0 and 1.'
+      );
+      return;
+    }
+
     settings.updateSetting('shortBlinkMin', sMin);
     settings.updateSetting('shortBlinkMax', sMax);
     settings.updateSetting('longBlinkMin', lMin);

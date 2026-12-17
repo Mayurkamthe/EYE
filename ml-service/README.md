@@ -100,3 +100,7 @@ You can configure this endpoint right from the app's **Settings Screen** or dire
 }
 ```
 
+
+## Network access
+
+The service listens on `127.0.0.1` by default, which works with the Android emulator (`ws://10.0.2.2:8765/ws/blink`). For a physical phone, set `ML_HOST=0.0.0.0` and `ML_TOKEN=<long random value>`, then use `ws://<PC-IP>:8765/ws/blink?token=<value>` in the app settings.

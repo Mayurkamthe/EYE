@@ -93,6 +93,7 @@ export class BlinkDetector {
         // Lost face tracking during closure, cancel current blink to avoid false positives
         this.isEyeClosed = false;
         this.callbacks.onBlinkStatusChange?.(false, 0);
+        this.resumeTimers();
       }
       return;
     }
@@ -158,7 +159,26 @@ export class BlinkDetector {
     if (symbol !== null) {
       this.notifyTextChange();
       this.scheduleLetterCompletion();
+    } else {
+      this.resumeTimers();
     }
+  }
+
+  /** An ignored blink cancelled the pending timers on close, so restart them */
+  private resumeTimers(): void {
+    if (!this.isCommunicating) return;
+    if (this.currentLetterMorse.length > 0) {
+      this.scheduleLetterCompletion();
+    } else if (this.decodedText.length > 0) {
+      this.scheduleWordCompletion();
+    }
+  }
+
+  /** Put a message back after a failed send */
+  public restore(text: string, morse: string): void {
+    this.decodedText = text;
+    this.fullMorseCode = morse;
+    this.notifyTextChange();
   }
 
   /**

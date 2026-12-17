@@ -1,10 +1,11 @@
+import hmac
 import os
 import json
 import time
 from contextlib import asynccontextmanager
 from typing import Dict, Any
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect, HTTPException
+from fastapi import Depends, FastAPI, Header, WebSocket, WebSocketDisconnect, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
@@ -13,7 +14,9 @@ from app.frame_processor import preprocess_frame
 from app.eye_detector import EyeDetector, MEDIAPIPE_AVAILABLE
 from app.blink_classifier import BlinkClassifier
 
-# Global engine singletons
+TOKEN = os.getenv("ML_TOKEN", "")
+
+# Engines for the HTTP endpoints
 detector: EyeDetector = None
 classifier: BlinkClassifier = None
 
@@ -42,10 +45,14 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+def require_token(x_token: str = Header("")):
+    if TOKEN and not hmac.compare_digest(x_token.encode(), TOKEN.encode()):
+        raise HTTPException(status_code=401, detail="Invalid token")
 
 
 @app.get("/health", response_model=HealthResponse)
@@ -58,7 +65,7 @@ def health():
     )
 
 
-@app.post("/config")
+@app.post("/config", dependencies=[Depends(require_token)])
 def update_config(payload: ConfigPayload):
     if detector and payload.ear_threshold is not None:
         detector.update_threshold(payload.ear_threshold)
@@ -72,7 +79,7 @@ def update_config(payload: ConfigPayload):
     return {"status": "updated", "config": payload.dict(exclude_none=True)}
 
 
-@app.post("/detect/frame")
+@app.post("/detect/frame", dependencies=[Depends(require_token)])
 def detect_frame(payload: FramePayload):
     """
     HTTP POST endpoint for single frame detection.
@@ -97,7 +104,15 @@ async def websocket_blink_stream(websocket: WebSocket):
     High-performance real-time WebSocket connection for frame streaming.
     Client sends frames -> Server returns EAR metrics and blink events.
     """
+    # When ML_TOKEN is set, clients must connect with ?token=<value>
+    if TOKEN and not hmac.compare_digest(websocket.query_params.get("token", "").encode(), TOKEN.encode()):
+        await websocket.close(code=1008)
+        return
+
     await websocket.accept()
+    # Blink state is per connection so that clients do not affect each other
+    detector = EyeDetector(ear_threshold=0.22)
+    classifier = BlinkClassifier()
     client = websocket.client
     print(f"[WebSocket] Connected client: {client.host}:{client.port}")
 
@@ -173,8 +188,14 @@ async def websocket_blink_stream(websocket: WebSocket):
         print(f"[WebSocket] Client disconnected: {client.host}:{client.port}")
     except Exception as e:
         print(f"[WebSocket] Error during session: {e}")
+    finally:
+        detector.close()
 
 
 if __name__ == "__main__":
-    uvicorn.run("main:app", host="0.0.0.0", port=8765, reload=True)
+    # Local only by default. For a phone on the same Wi-Fi, set ML_HOST=0.0.0.0 and ML_TOKEN.
+    host = os.getenv("ML_HOST", "127.0.0.1")
+    if host != "127.0.0.1" and not TOKEN:
+        raise SystemExit("Set ML_TOKEN before exposing the service on the network.")
+    uvicorn.run("main:app", host=host, port=8765)
 

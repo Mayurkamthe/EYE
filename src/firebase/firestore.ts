@@ -118,6 +118,7 @@ export async function sendMessage(
 
   // Update chat metadata
   const chatRef = doc(db, 'chats', chatId);
+  // The message is already saved, so a preview failure must not report it as unsent
   await updateDoc(chatRef, {
     lastMessage: {
       text: text.trim(),
@@ -125,7 +126,7 @@ export async function sendMessage(
       senderId,
     },
     updatedAt: Date.now(),
-  });
+  }).catch((err) => console.warn('Failed to update chat preview:', err));
 
   return docRef.id;
 }
@@ -139,7 +140,7 @@ export function subscribeToMessages(
   callback: (messages: ChatMessage[]) => void
 ) {
   const messagesRef = collection(db, 'chats', chatId, 'messages');
-  const q = query(messagesRef, orderBy('createdAt', 'asc'), limit(100));
+  const q = query(messagesRef, orderBy('createdAt', 'desc'), limit(100));
 
   return onSnapshot(q, (snapshot) => {
     const messages: ChatMessage[] = [];
@@ -154,7 +155,8 @@ export function subscribeToMessages(
       }
     });
 
-    callback(messages);
+    // Queried newest first so the limit keeps recent messages; show oldest first
+    callback(messages.reverse());
   });
 }
 

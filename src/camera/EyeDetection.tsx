@@ -33,7 +33,7 @@ import {
 } from 'lucide-react-native';
 
 interface EyeDetectionProps {
-  onSendMessage?: (text: string, morseCode: string) => void;
+  onSendMessage?: (text: string, morseCode: string) => Promise<boolean>;
   recipientName?: string;
   /** When true, automatically start communication mode once the camera is ready */
   autoStart?: boolean;
@@ -78,6 +78,7 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
     stopCommunication,
     processMetrics,
     clearText,
+    restoreText,
     backspace,
     isCalibrating,
     calibrationStep,
@@ -745,10 +746,12 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
               decodedText.trim().length === 0 && styles.sendButtonDisabled,
             ]}
             disabled={decodedText.trim().length === 0}
-            onPress={() => {
+            onPress={async () => {
               if (decodedText.trim().length > 0 && onSendMessage) {
-                onSendMessage(decodedText.trim(), fullMorseCode);
+                const text = decodedText;
+                const morse = fullMorseCode;
                 clearText();
+                if (!(await onSendMessage(text.trim(), morse))) restoreText(text, morse);
               }
             }}
           >

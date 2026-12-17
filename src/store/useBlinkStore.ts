@@ -36,6 +36,7 @@ interface BlinkStoreState {
   stopCommunication: () => void;
   processMetrics: (ear: number, faceDetected: boolean) => void;
   clearText: () => void;
+  restoreText: (text: string, morse: string) => void;
   backspace: () => void;
   appendMorseManual: (symbol: '.' | '-') => void;
 
@@ -155,6 +156,11 @@ export const useBlinkStore = create<BlinkStoreState>((set, get) => ({
     const detector = get().detector;
     detector?.clearText();
     set({ decodedText: '', currentLetterMorse: '', fullMorseCode: '' });
+  },
+
+  restoreText: (text, morse) => {
+    // Do not overwrite anything blinked while the send was in flight
+    if (!get().decodedText) get().detector?.restore(text, morse);
   },
 
   backspace: () => {

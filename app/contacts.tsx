@@ -94,7 +94,6 @@ export default function ContactsScreen() {
           renderItem={({ item }) => (
             <ContactCard
               contact={item}
-              isOnline={item.isOnline}
               onPress={() => handleSelectContact(item)}
             />
           )}

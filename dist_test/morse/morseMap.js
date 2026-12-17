@@ -69,3 +69,4 @@ exports.CONTROL_CODES = {
 exports.MORSE_TO_CHAR['........'] = '[BKSP]';
 exports.MORSE_TO_CHAR['..--'] = '[BKSP]';
 exports.MORSE_TO_CHAR['----'] = '[CLEAR]';
+exports.MORSE_TO_CHAR[exports.CONTROL_CODES.CLEAR] = '[CLEAR]';

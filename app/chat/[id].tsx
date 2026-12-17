@@ -5,6 +5,7 @@ import {
   StyleSheet,
   FlatList,
   ActivityIndicator,
+  Alert,
   TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
@@ -76,8 +77,11 @@ export default function ChatScreen() {
   ) => {
     try {
       await sendChatMessage(text, morseCode, inputMethod);
+      return true;
     } catch (err: any) {
       console.error('Failed to send message:', err);
+      Alert.alert('Message not sent', err.message || 'Please try again.');
+      return false;
     }
   };
 

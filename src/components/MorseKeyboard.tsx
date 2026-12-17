@@ -12,7 +12,7 @@ import { encodeToMorse } from '../morse/encoder';
 import { decodeFromMorse } from '../morse/decoder';
 
 interface MorseKeyboardProps {
-  onSendMessage: (text: string, morseCode: string, inputMethod: 'manual' | 'blink') => void;
+  onSendMessage: (text: string, morseCode: string, inputMethod: 'manual' | 'blink') => Promise<boolean>;
   onOpenEyeMode: () => void;
   disabled?: boolean;
 }
@@ -26,18 +26,25 @@ export const MorseKeyboard: React.FC<MorseKeyboardProps> = ({
   const [morseMode, setMorseMode] = useState(false);
   const [morseBuffer, setMorseBuffer] = useState('');
 
-  const handleSend = () => {
+  // Clear at once, and put the draft back if sending fails
+  const handleSend = async () => {
     if (morseMode) {
       const decoded = decodeFromMorse(morseBuffer);
       if (decoded.trim().length > 0) {
-        onSendMessage(decoded.trim(), morseBuffer.trim(), 'manual');
+        const draft = morseBuffer;
         setMorseBuffer('');
+        if (!(await onSendMessage(decoded.trim(), draft.trim(), 'manual'))) {
+          setMorseBuffer((current) => current || draft);
+        }
       }
     } else {
       if (inputText.trim().length > 0) {
         const morse = encodeToMorse(inputText.trim());
-        onSendMessage(inputText.trim(), morse, 'manual');
+        const draft = inputText;
         setInputText('');
+        if (!(await onSendMessage(draft.trim(), morse, 'manual'))) {
+          setInputText((current) => current || draft);
+        }
       }
     }
   };

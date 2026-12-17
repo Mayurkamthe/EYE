@@ -24,6 +24,9 @@ except Exception:
     HAS_MEDIAPIPE_TASKS = False
 
 
+MEDIAPIPE_AVAILABLE = HAS_MEDIAPIPE_SOLUTIONS or HAS_MEDIAPIPE_TASKS
+
+
 class EyeDetector:
     """
     High-performance Computer Vision Eye & Blink Detector.

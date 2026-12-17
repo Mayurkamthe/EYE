@@ -13,11 +13,16 @@ service cloud.firestore {
       allow read: if request.auth != null && 
         (resource == null || request.auth.uid in resource.data.participants);
         
+      // Exactly two people, and the document ID must be made from their IDs
       allow create: if request.auth != null && 
-        request.auth.uid in request.resource.data.participants;
+        request.auth.uid in request.resource.data.participants &&
+        request.resource.data.participants.size() == 2 &&
+        (chatId == request.resource.data.participants[0] + '_' + request.resource.data.participants[1] ||
+         chatId == request.resource.data.participants[1] + '_' + request.resource.data.participants[0]);
         
       allow update: if request.auth != null && 
-        request.auth.uid in resource.data.participants;
+        request.auth.uid in resource.data.participants &&
+        request.resource.data.participants == resource.data.participants;
         
       // Messages Subcollection: Only chat members can read/write messages
       match /messages/{messageId} {
@@ -26,10 +31,13 @@ service cloud.firestore {
           
         allow create: if request.auth != null && 
           request.auth.uid == request.resource.data.senderId &&
+          request.resource.data.receiverId in get(/databases/$(database)/documents/chats/$(chatId)).data.participants &&
           request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
           
+        // Only the receiver may change a message, and only its read status
         allow update: if request.auth != null && 
-          request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+          request.auth.uid == resource.data.receiverId &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
       }
     }
   }

@@ -84,6 +84,18 @@ assert.strictEqual(detectedType, 'ignored', 'Expected flutter to be ignored');
 assert.strictEqual(detector.getCurrentMorse(), '.-', 'Buffer should be unchanged');
 console.log('✓ Test 7: Involuntary blink flutter (<100ms) correctly ignored passed');
 
-console.log('======================================================');
-console.log('SUCCESS: ALL 7/7 MORSE & BLINK TESTS PASSED!');
-console.log('======================================================');
+// Test 8: a flutter must not stop the pending letter from being finalized
+detector.clearText();
+detector.startCommunication();
+detector.processFrame(0.12, 5000, true);
+detector.processFrame(0.35, 5200, true); // dot
+detector.processFrame(0.12, 5300, true);
+detector.processFrame(0.35, 5340, true); // flutter
+setTimeout(() => {
+  assert.strictEqual(detector.getDecodedText(), 'E', 'Letter should finalize after a flutter');
+  console.log('✓ Test 8: Letter finalizes after a flutter passed');
+  detector.stopCommunication();
+  console.log('======================================================');
+  console.log('SUCCESS: ALL 8/8 MORSE & BLINK TESTS PASSED!');
+  console.log('======================================================');
+}, 1000);

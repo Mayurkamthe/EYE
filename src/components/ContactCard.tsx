@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { subscribeToUserPresence } from '../firebase/presence';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { UserProfile } from '../types';
 import { MessageSquare, Circle } from 'lucide-react-native';
@@ -6,14 +7,16 @@ import { MessageSquare, Circle } from 'lucide-react-native';
 interface ContactCardProps {
   contact: UserProfile;
   onPress: () => void;
-  isOnline?: boolean;
 }
 
 export const ContactCard: React.FC<ContactCardProps> = ({
   contact,
   onPress,
-  isOnline = false,
 }) => {
+  // Live presence; the isOnline field in the profile goes stale if the app is killed
+  const [isOnline, setIsOnline] = useState(false);
+  useEffect(() => subscribeToUserPresence(contact.uid, setIsOnline), [contact.uid]);
+
   const initial = contact.displayName ? contact.displayName.charAt(0).toUpperCase() : '?';
 
   return (

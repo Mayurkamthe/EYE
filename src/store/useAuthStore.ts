@@ -1,4 +1,6 @@
 import { create } from 'zustand';
+import { useChatStore } from './useChatStore';
+import { useBlinkStore } from './useBlinkStore';
 import { UserProfile } from '../types';
 import { loginWithEmail, registerWithEmail, logoutUser, getUserProfile, subscribeToAuthState } from '../firebase/auth';
 import { setupPresence } from '../firebase/presence';
@@ -55,6 +57,9 @@ export const useAuthStore = create<AuthState>((set) => ({
           set({ user: null, isLoading: false, isInitialized: true });
         }
       } else {
+        // Nothing from the previous account may stay on the device
+        useChatStore.getState().reset();
+        useBlinkStore.getState().clearText();
         set({ user: null, isLoading: false, isInitialized: true, error: null });
       }
     });

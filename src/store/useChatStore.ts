@@ -29,6 +29,7 @@ interface ChatStoreState {
   subscribeUserConversations: (currentUid: string) => () => void;
   sendChatMessage: (text: string, morseCode?: string, inputMethod?: MessageInputMethod) => Promise<void>;
   clearActiveChat: () => void;
+  reset: () => void;
 }
 
 export const useChatStore = create<ChatStoreState>((set, get) => ({
@@ -130,6 +131,16 @@ export const useChatStore = create<ChatStoreState>((set, get) => ({
       set({ isSending: false });
     }
   },
+
+  reset: () =>
+    set({
+      activeChat: null,
+      activeRecipient: null,
+      messages: [],
+      userChats: [],
+      contacts: [],
+      searchFilter: '',
+    }),
 
   clearActiveChat: () => {
     set({ activeChat: null, activeRecipient: null, messages: [] });

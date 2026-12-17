@@ -73,4 +73,5 @@ export const CONTROL_CODES = {
 MORSE_TO_CHAR['........'] = '[BKSP]';
 MORSE_TO_CHAR['..--'] = '[BKSP]';
 MORSE_TO_CHAR['----'] = '[CLEAR]';
+MORSE_TO_CHAR[CONTROL_CODES.CLEAR] = '[CLEAR]';
 

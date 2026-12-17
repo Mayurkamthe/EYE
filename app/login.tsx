@@ -39,12 +39,6 @@ export default function LoginScreen() {
       // Error is stored in authStore
     }
   };
-
-  const handleQuickDemo = (demoEmail: string) => {
-    setEmail(demoEmail);
-    setPassword('Password123!');
-  };
-
   return (
     <KeyboardAvoidingView
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -105,25 +99,6 @@ export default function LoginScreen() {
                   if (error || localError) clearError();
                 }}
               />
-            </View>
-          </View>
-
-          {/* Quick Demo Test Buttons */}
-          <View style={styles.demoFillContainer}>
-            <Text style={styles.demoFillLabel}>Quick Test Accounts:</Text>
-            <View style={styles.demoChipsRow}>
-              <TouchableOpacity
-                style={styles.demoChip}
-                onPress={() => handleQuickDemo('userA@eyeblink.com')}
-              >
-                <Text style={styles.demoChipText}>User A</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={styles.demoChip}
-                onPress={() => handleQuickDemo('userB@eyeblink.com')}
-              >
-                <Text style={styles.demoChipText}>User B</Text>
-              </TouchableOpacity>
             </View>
           </View>
 
@@ -234,32 +209,6 @@ const styles = StyleSheet.create({
     color: '#111B21',
     paddingVertical: 14,
     fontSize: 15,
-  },
-  demoFillContainer: {
-    marginVertical: 4,
-  },
-  demoFillLabel: {
-    color: '#667781',
-    fontSize: 11,
-    fontWeight: '600',
-    marginBottom: 6,
-  },
-  demoChipsRow: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  demoChip: {
-    backgroundColor: '#E9EDEF',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#E9EDEF',
-  },
-  demoChipText: {
-    color: '#008069',
-    fontSize: 12,
-    fontWeight: '600',
   },
   submitButton: {
     backgroundColor: '#008069',

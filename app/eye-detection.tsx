@@ -83,15 +83,17 @@ export default function EyeDetectionScreen() {
           await fetchContacts(user.uid);
           setPickerVisible(true);
         }
-        return;
+        return false;
       }
 
       try {
         await sendChatMessage(text, morseCode, 'blink');
         setSuccessToast(`Message sent to ${activeRecipient.displayName}!`);
         setTimeout(() => setSuccessToast(null), 3000);
+        return true;
       } catch (err: any) {
         Alert.alert('Send Error', err.message || 'Failed to send message via Firebase');
+        return false;
       }
     },
     [activeChat, activeRecipient, user, fetchContacts, sendChatMessage],
@@ -159,7 +161,6 @@ export default function EyeDetectionScreen() {
                 renderItem={({ item }) => (
                   <ContactCard
                     contact={item}
-                    isOnline={item.isOnline}
                     onPress={() => handleSelectRecipient(item)}
                   />
                 )}
