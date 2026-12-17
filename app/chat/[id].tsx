@@ -93,7 +93,7 @@ export default function ChatScreen() {
       <Stack.Screen
         options={{
           headerShown: true,
-          headerStyle: { backgroundColor: '#1F2C34' },
+          headerStyle: { backgroundColor: '#008069' },
           headerTintColor: '#FFFFFF',
           headerTitle: () => (
             <View style={styles.headerTitleContainer}>
@@ -104,7 +104,7 @@ export default function ChatScreen() {
                 <View
                   style={[
                     styles.presenceDot,
-                    { backgroundColor: recipientOnline ? '#22C55E' : '#8696A0' },
+                    { backgroundColor: recipientOnline ? '#22C55E' : '#667781' },
                   ]}
                 />
                 <Text style={styles.presenceText}>
@@ -119,7 +119,7 @@ export default function ChatScreen() {
               onPress={handleOpenEyeMode}
               activeOpacity={0.7}
             >
-              <Eye size={18} color="#00A884" />
+              <Eye size={18} color="#FFFFFF" />
               <Text style={styles.eyeModeHeaderText}>Eye Mode</Text>
             </TouchableOpacity>
           ),
@@ -129,19 +129,19 @@ export default function ChatScreen() {
       {/* Messages List Area */}
       {isLoadingMessages ? (
         <View style={styles.centerContainer}>
-          <ActivityIndicator size="large" color="#00A884" />
+          <ActivityIndicator size="large" color="#008069" />
         </View>
       ) : messages.length === 0 ? (
         <View style={styles.emptyContainer}>
           <View style={styles.emptyIconCircle}>
-            <Eye size={36} color="#00A884" />
+            <Eye size={36} color="#008069" />
           </View>
           <Text style={styles.emptyTitle}>No messages yet</Text>
           <Text style={styles.emptySubtitle}>
             Use your camera to blink messages in Morse code, or type below with the keyboard.
           </Text>
           <TouchableOpacity style={styles.startBlinkButton} onPress={handleOpenEyeMode}>
-            <Eye size={18} color="#0B141A" />
+            <Eye size={18} color="#FFFFFF" />
             <Text style={styles.startBlinkButtonText}>Open Eye Blink Mode</Text>
           </TouchableOpacity>
         </View>
@@ -173,7 +173,7 @@ export default function ChatScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B141A',
+    backgroundColor: '#EFEAE2',
   },
   headerTitleContainer: {
     justifyContent: 'center',
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     borderRadius: 3.5,
   },
   presenceText: {
-    color: '#8696A0',
+    color: '#FFFFFF',
     fontSize: 11,
     fontWeight: '500',
   },
@@ -203,15 +203,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#222D34',
+    backgroundColor: 'transparent',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#222D34',
+    borderColor: '#E9EDEF',
   },
   eyeModeHeaderText: {
-    color: '#00A884',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 12,
   },
@@ -230,18 +230,18 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: '#1F2C34',
+    backgroundColor: '#F0F2F5',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 16,
   },
   emptyTitle: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 19,
     fontWeight: '700',
   },
   emptySubtitle: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 13,
     textAlign: 'center',
     marginTop: 6,
@@ -251,14 +251,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: '#00A884',
+    backgroundColor: '#008069',
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 8,
     marginTop: 20,
   },
   startBlinkButtonText: {
-    color: '#0B141A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 14,
   },

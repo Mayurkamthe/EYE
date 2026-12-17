@@ -132,7 +132,7 @@ export default function SettingsScreen() {
       {/* Calibration Banner Card */}
       <View style={styles.card}>
         <View style={styles.cardHeader}>
-          <Eye size={20} color="#00A884" />
+          <Eye size={20} color="#008069" />
           <Text style={styles.cardTitle}>Automatic Eye Calibration</Text>
         </View>
         <Text style={styles.cardDesc}>
@@ -148,7 +148,7 @@ export default function SettingsScreen() {
           </View>
         )}
         <TouchableOpacity style={styles.calibrateButton} onPress={startCalibration}>
-          <Sliders size={18} color="#0B141A" />
+          <Sliders size={18} color="#FFFFFF" />
           <Text style={styles.calibrateButtonText}>Run Eye Calibration</Text>
         </TouchableOpacity>
       </View>
@@ -156,7 +156,7 @@ export default function SettingsScreen() {
       {/* Configurable Thresholds Card */}
       <View style={styles.card}>
         <View style={styles.cardHeader}>
-          <Sliders size={20} color="#00A884" />
+          <Sliders size={20} color="#008069" />
           <Text style={styles.cardTitle}>Blink Timing Thresholds (ms)</Text>
         </View>
 
@@ -242,7 +242,7 @@ export default function SettingsScreen() {
       {/* Python ML Backend Service Card */}
       <View style={styles.card}>
         <View style={styles.cardHeader}>
-          <Cpu size={20} color="#00A884" />
+          <Cpu size={20} color="#008069" />
           <Text style={styles.cardTitle}>Detection server</Text>
         </View>
         <Text style={styles.cardDesc}>
@@ -258,7 +258,7 @@ export default function SettingsScreen() {
             value={pyUrl}
             onChangeText={setPyUrl}
             placeholder="ws://10.0.2.2:8765/ws/blink"
-            placeholderTextColor="#8696A0"
+            placeholderTextColor="#667781"
           />
           <Text style={styles.helperText}>
             • Android Emulator: ws://10.0.2.2:8765/ws/blink{'\n'}
@@ -273,9 +273,9 @@ export default function SettingsScreen() {
           disabled={isTestingPy}
         >
           {isTestingPy ? (
-            <RefreshCw size={16} color="#0B141A" />
+            <RefreshCw size={16} color="#FFFFFF" />
           ) : (
-            <CheckCircle2 size={16} color="#0B141A" />
+            <CheckCircle2 size={16} color="#FFFFFF" />
           )}
           <Text style={styles.testBtnText}>
             {isTestingPy ? 'Testing Connection...' : 'Test ML Connection'}
@@ -298,7 +298,7 @@ export default function SettingsScreen() {
           <Switch
             value={settings.vibrateFeedback}
             onValueChange={(val) => settings.updateSetting('vibrateFeedback', val)}
-            thumbColor={settings.vibrateFeedback ? '#00A884' : '#8696A0'}
+            thumbColor={settings.vibrateFeedback ? '#008069' : '#667781'}
           />
         </View>
 
@@ -310,7 +310,7 @@ export default function SettingsScreen() {
           <Switch
             value={settings.soundFeedback}
             onValueChange={(val) => settings.updateSetting('soundFeedback', val)}
-            thumbColor={settings.soundFeedback ? '#00A884' : '#8696A0'}
+            thumbColor={settings.soundFeedback ? '#008069' : '#667781'}
           />
         </View>
       </View>
@@ -327,7 +327,7 @@ export default function SettingsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B141A',
+    backgroundColor: '#FFFFFF',
   },
   content: {
     padding: 16,
@@ -335,11 +335,11 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   card: {
-    backgroundColor: '#1F2C34',
+    backgroundColor: '#F0F2F5',
     borderRadius: 8,
     padding: 18,
     borderWidth: 1,
-    borderColor: '#222D34',
+    borderColor: '#E9EDEF',
   },
   cardHeader: {
     flexDirection: 'row',
@@ -348,26 +348,26 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   cardTitle: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 16,
     fontWeight: '700',
   },
   cardDesc: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 13,
     lineHeight: 18,
     marginBottom: 14,
   },
   calResultBox: {
-    backgroundColor: '#0B141A',
+    backgroundColor: '#FFFFFF',
     padding: 10,
     borderRadius: 8,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#222D34',
+    borderColor: '#E9EDEF',
   },
   calResultText: {
-    color: '#00A884',
+    color: '#008069',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -376,12 +376,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#00A884',
+    backgroundColor: '#008069',
     paddingVertical: 12,
     borderRadius: 8,
   },
   calibrateButtonText: {
-    color: '#0B141A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 14,
   },
@@ -397,23 +397,23 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   inputLabel: {
-    color: '#E9EDEF',
+    color: '#111B21',
     fontSize: 12,
     fontWeight: '600',
     marginBottom: 6,
   },
   input: {
-    backgroundColor: '#0B141A',
+    backgroundColor: '#FFFFFF',
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 14,
     borderWidth: 1,
-    borderColor: '#222D34',
+    borderColor: '#E9EDEF',
   },
   helperText: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 11,
     marginTop: 4,
   },
@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   saveBtnText: {
-    color: '#0B141A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 14,
   },
@@ -434,13 +434,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#00A884',
+    backgroundColor: '#008069',
     borderRadius: 8,
     paddingVertical: 12,
     marginTop: 4,
   },
   testBtnText: {
-    color: '#0B141A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 14,
   },
@@ -450,19 +450,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#222D34',
+    borderBottomColor: '#E9EDEF',
   },
   switchInfo: {
     flex: 1,
     marginRight: 12,
   },
   switchTitle: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 14,
     fontWeight: '600',
   },
   switchSubtitle: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 12,
     marginTop: 2,
   },

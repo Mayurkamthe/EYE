@@ -24,7 +24,7 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
   if (!permission) {
     return (
       <View style={styles.centerContainer}>
-        <ActivityIndicator size="large" color="#00A884" />
+        <ActivityIndicator size="large" color="#008069" />
         <Text style={styles.infoText}>Requesting camera permission...</Text>
       </View>
     );
@@ -65,7 +65,7 @@ export const CameraPreview: React.FC<CameraPreviewProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B141A',
+    backgroundColor: '#FFFFFF',
   },
   camera: {
     flex: 1,
@@ -73,39 +73,39 @@ const styles = StyleSheet.create({
   },
   centerContainer: {
     flex: 1,
-    backgroundColor: '#0B141A',
+    backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
   },
   infoText: {
-    color: '#8696A0',
+    color: '#667781',
     marginTop: 12,
     fontSize: 14,
   },
   errorTitle: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 20,
     fontWeight: '700',
     marginTop: 16,
     textAlign: 'center',
   },
   errorDescription: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 14,
     textAlign: 'center',
     marginVertical: 12,
     lineHeight: 20,
   },
   permissionButton: {
-    backgroundColor: '#00A884',
+    backgroundColor: '#008069',
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderRadius: 8,
     marginTop: 8,
   },
   permissionButtonText: {
-    color: '#0B141A',
+    color: '#FFFFFF',
     fontWeight: '600',
     fontSize: 15,
   },

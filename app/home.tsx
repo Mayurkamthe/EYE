@@ -103,7 +103,7 @@ export default function HomeScreen() {
         </View>
 
         <TouchableOpacity style={styles.logoutBtn} onPress={handleSignOut}>
-          <LogOut size={20} color="#8696A0" />
+          <LogOut size={20} color="#FFFFFF" />
         </TouchableOpacity>
       </View>
 
@@ -117,7 +117,7 @@ export default function HomeScreen() {
         >
           <View style={styles.bannerGlow}>
             <View style={styles.bannerIconCircle}>
-              <Eye size={32} color="#00A884" />
+              <Eye size={32} color="#008069" />
             </View>
             <View style={styles.bannerTextContainer}>
               <Text style={styles.bannerTitle}>Write by blinking</Text>
@@ -135,18 +135,18 @@ export default function HomeScreen() {
             style={styles.newChatButton}
             onPress={() => router.push('/contacts')}
           >
-            <Plus size={16} color="#00A884" />
+            <Plus size={16} color="#008069" />
             <Text style={styles.newChatText}>New Chat</Text>
           </TouchableOpacity>
         </View>
 
         {isLoadingChats ? (
           <View style={styles.loadingContainer}>
-            <ActivityIndicator size="small" color="#00A884" />
+            <ActivityIndicator size="small" color="#008069" />
           </View>
         ) : userChats.length === 0 ? (
           <View style={styles.emptyContainer}>
-            <MessageSquare size={40} color="#3B4A54" />
+            <MessageSquare size={40} color="#D1D7DB" />
             <Text style={styles.emptyTitle}>No conversations yet</Text>
             <Text style={styles.emptySubtitle}>
               Choose a contact to start a chat.
@@ -155,7 +155,7 @@ export default function HomeScreen() {
               style={styles.browseContactsBtn}
               onPress={() => router.push('/contacts')}
             >
-              <Users size={16} color="#0B141A" />
+              <Users size={16} color="#FFFFFF" />
               <Text style={styles.browseContactsText}>Find Contacts</Text>
             </TouchableOpacity>
           </View>
@@ -173,7 +173,7 @@ export default function HomeScreen() {
       {/* Modern Bottom Navigation Bar */}
       <View style={styles.bottomNav}>
         <TouchableOpacity style={[styles.navItem, styles.navItemActive]} onPress={() => {}}>
-          <MessageSquare size={22} color="#00A884" />
+          <MessageSquare size={22} color="#008069" />
           <Text style={[styles.navText, styles.navTextActive]}>Chats</Text>
         </TouchableOpacity>
 
@@ -181,7 +181,7 @@ export default function HomeScreen() {
           style={styles.navItem}
           onPress={() => router.push('/contacts')}
         >
-          <Users size={22} color="#8696A0" />
+          <Users size={22} color="#667781" />
           <Text style={styles.navText}>Contacts</Text>
         </TouchableOpacity>
 
@@ -189,7 +189,7 @@ export default function HomeScreen() {
           style={styles.navItemEye}
           onPress={() => router.push('/eye-detection')}
         >
-          <Eye size={22} color="#8696A0" />
+          <Eye size={22} color="#667781" />
           <Text style={styles.navText}>Blink</Text>
         </TouchableOpacity>
 
@@ -197,7 +197,7 @@ export default function HomeScreen() {
           style={styles.navItem}
           onPress={() => router.push('/settings')}
         >
-          <Settings size={22} color="#8696A0" />
+          <Settings size={22} color="#667781" />
           <Text style={styles.navText}>Settings</Text>
         </TouchableOpacity>
       </View>
@@ -208,7 +208,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B141A',
+    backgroundColor: '#FFFFFF',
   },
   header: {
     flexDirection: 'row',
@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: Platform.OS === 'android' ? 40 : 12,
     paddingBottom: 16,
-    backgroundColor: '#1F2C34',
+    backgroundColor: '#008069',
   },
   userInfo: {
     flexDirection: 'row',
@@ -233,12 +233,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   userAvatarText: {
-    color: '#0B141A',
+    color: '#FFFFFF',
     fontSize: 18,
     fontWeight: '700',
   },
   greetingText: {
-    color: '#8696A0',
+    color: '#FFFFFF',
     fontSize: 12,
   },
   userName: {
@@ -250,7 +250,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 8,
-    backgroundColor: '#1F2C34',
+    backgroundColor: 'transparent',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -260,7 +260,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
   },
   eyeBlinkBanner: {
-    backgroundColor: '#1F2C34',
+    backgroundColor: '#F0F2F5',
     borderRadius: 8,
     padding: 18,
     marginBottom: 20,
@@ -275,7 +275,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: '#222D34',
+    backgroundColor: '#E9EDEF',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -289,18 +289,18 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   bannerTag: {
-    color: '#00A884',
+    color: '#008069',
     fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0.8,
   },
   bannerTitle: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 19,
     fontWeight: '700',
   },
   bannerDescription: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 12,
     marginTop: 4,
     lineHeight: 16,
@@ -313,7 +313,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   sectionTitle: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 18,
     fontWeight: '700',
   },
@@ -321,13 +321,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#222D34',
+    backgroundColor: '#E9EDEF',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 8,
   },
   newChatText: {
-    color: '#00A884',
+    color: '#008069',
     fontSize: 13,
     fontWeight: '700',
   },
@@ -342,13 +342,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 30,
   },
   emptyTitle: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 18,
     fontWeight: '700',
     marginTop: 14,
   },
   emptySubtitle: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 13,
     textAlign: 'center',
     marginTop: 6,
@@ -358,14 +358,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: '#00A884',
+    backgroundColor: '#008069',
     paddingHorizontal: 18,
     paddingVertical: 12,
     borderRadius: 8,
     marginTop: 20,
   },
   browseContactsText: {
-    color: '#0B141A',
+    color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '700',
   },
@@ -386,20 +386,20 @@ const styles = StyleSheet.create({
     width: 46,
     height: 46,
     borderRadius: 23,
-    backgroundColor: '#2A3942',
+    backgroundColor: '#E9EDEF',
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 14,
   },
   chatAvatarText: {
-    color: '#E9EDEF',
+    color: '#111B21',
     fontSize: 18,
     fontWeight: '700',
   },
   chatInfo: {
     flex: 1,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#222D34',
+    borderBottomColor: '#E9EDEF',
     paddingBottom: 10,
   },
   chatHeaderRow: {
@@ -409,29 +409,29 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   chatName: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 15,
     fontWeight: '700',
     flex: 1,
   },
   chatTime: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 11,
     marginLeft: 8,
   },
   chatLastMessage: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 13,
   },
   bottomNav: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    backgroundColor: '#0B141A',
+    backgroundColor: '#FFFFFF',
     paddingVertical: 10,
     paddingBottom: Platform.OS === 'ios' ? 24 : 12,
     borderTopWidth: 1,
-    borderTopColor: '#222D34',
+    borderTopColor: '#E9EDEF',
   },
   navItem: {
     alignItems: 'center',
@@ -442,13 +442,13 @@ const styles = StyleSheet.create({
     //
   },
   navText: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 11,
     fontWeight: '600',
     marginTop: 4,
   },
   navTextActive: {
-    color: '#00A884',
+    color: '#008069',
   },
   navItemEye: {
     alignItems: 'center',

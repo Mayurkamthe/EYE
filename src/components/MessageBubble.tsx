@@ -36,14 +36,14 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isCurrent
             ]}
           >
             {message.inputMethod === 'blink' ? (
-              <Eye size={12} color="#00A884" />
+              <Eye size={12} color="#008069" />
             ) : (
-              <Keyboard size={12} color="#8696A0" />
+              <Keyboard size={12} color="#667781" />
             )}
             <Text
               style={[
                 styles.methodText,
-                { color: message.inputMethod === 'blink' ? '#00A884' : '#8696A0' },
+                { color: message.inputMethod === 'blink' ? '#008069' : '#667781' },
               ]}
             >
               {message.inputMethod === 'blink' ? 'Eye Blink' : 'Manual'}
@@ -70,9 +70,9 @@ export const MessageBubble: React.FC<MessageBubbleProps> = ({ message, isCurrent
               {message.status === 'read' ? (
                 <CheckCheck size={14} color="#53BDEB" />
               ) : message.status === 'delivered' ? (
-                <CheckCheck size={14} color="#8696A0" />
+                <CheckCheck size={14} color="#667781" />
               ) : (
-                <Check size={14} color="#8696A0" />
+                <Check size={14} color="#667781" />
               )}
             </View>
           )}
@@ -101,11 +101,11 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   currentUserBubble: {
-    backgroundColor: '#005C4B',
+    backgroundColor: '#D9FDD3',
     borderTopRightRadius: 4,
   },
   otherUserBubble: {
-    backgroundColor: '#1F2C34',
+    backgroundColor: '#FFFFFF',
     borderTopLeftRadius: 4,
   },
   badgeRow: {
@@ -121,10 +121,10 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   blinkBadge: {
-    backgroundColor: '#222D34',
+    backgroundColor: 'transparent',
   },
   manualBadge: {
-    backgroundColor: '#222D34',
+    backgroundColor: 'transparent',
   },
   methodText: {
     fontSize: 10,
@@ -133,22 +133,22 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   messageText: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 15,
     lineHeight: 21,
     fontWeight: '500',
   },
   morseCodeContainer: {
-    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    backgroundColor: 'rgba(0, 0, 0, 0.05)',
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 6,
     marginTop: 6,
     borderWidth: 1,
-    borderColor: '#222D34',
+    borderColor: '#E9EDEF',
   },
   morseCodeText: {
-    color: '#E9EDEF',
+    color: '#111B21',
     fontFamily: 'monospace',
     fontSize: 12,
     fontWeight: '700',
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   timeText: {
-    color: '#AEBAC1',
+    color: '#667781',
     fontSize: 10,
     fontWeight: '500',
   },

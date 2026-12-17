@@ -11,6 +11,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useAuthStore } from '../src/store/useAuthStore';
 import { User, Mail, Lock, ArrowRight, AlertCircle, Eye } from 'lucide-react-native';
 
@@ -58,10 +59,11 @@ export default function RegisterScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       style={styles.container}
     >
+      <StatusBar style="dark" />
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
           <View style={styles.iconCircle}>
-            <Eye size={36} color="#00A884" />
+            <Eye size={36} color="#008069" />
           </View>
           <Text style={styles.title}>Create Account</Text>
           <Text style={styles.subtitle}>EyeBlink Morse</Text>
@@ -78,11 +80,11 @@ export default function RegisterScreen() {
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Display Name</Text>
             <View style={styles.inputWrapper}>
-              <User size={18} color="#8696A0" style={styles.inputIcon} />
+              <User size={18} color="#667781" style={styles.inputIcon} />
               <TextInput
                 style={styles.input}
                 placeholder="Alex Morgan"
-                placeholderTextColor="#667781"
+                placeholderTextColor="#8696A0"
                 value={displayName}
                 onChangeText={(text) => {
                   setDisplayName(text);
@@ -95,11 +97,11 @@ export default function RegisterScreen() {
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Email Address</Text>
             <View style={styles.inputWrapper}>
-              <Mail size={18} color="#8696A0" style={styles.inputIcon} />
+              <Mail size={18} color="#667781" style={styles.inputIcon} />
               <TextInput
                 style={styles.input}
                 placeholder="alex@example.com"
-                placeholderTextColor="#667781"
+                placeholderTextColor="#8696A0"
                 keyboardType="email-address"
                 autoCapitalize="none"
                 value={email}
@@ -114,11 +116,11 @@ export default function RegisterScreen() {
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Password</Text>
             <View style={styles.inputWrapper}>
-              <Lock size={18} color="#8696A0" style={styles.inputIcon} />
+              <Lock size={18} color="#667781" style={styles.inputIcon} />
               <TextInput
                 style={styles.input}
                 placeholder="Minimum 6 characters"
-                placeholderTextColor="#667781"
+                placeholderTextColor="#8696A0"
                 secureTextEntry
                 value={password}
                 onChangeText={(text) => {
@@ -132,11 +134,11 @@ export default function RegisterScreen() {
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Confirm Password</Text>
             <View style={styles.inputWrapper}>
-              <Lock size={18} color="#8696A0" style={styles.inputIcon} />
+              <Lock size={18} color="#667781" style={styles.inputIcon} />
               <TextInput
                 style={styles.input}
                 placeholder="Re-type password"
-                placeholderTextColor="#667781"
+                placeholderTextColor="#8696A0"
                 secureTextEntry
                 value={confirmPassword}
                 onChangeText={(text) => {
@@ -153,11 +155,11 @@ export default function RegisterScreen() {
             onPress={handleRegister}
           >
             {isLoading ? (
-              <ActivityIndicator color="#0B141A" size="small" />
+              <ActivityIndicator color="#FFFFFF" size="small" />
             ) : (
               <>
                 <Text style={styles.submitButtonText}>Create account</Text>
-                <ArrowRight size={18} color="#0B141A" />
+                <ArrowRight size={18} color="#FFFFFF" />
               </>
             )}
           </TouchableOpacity>
@@ -177,7 +179,7 @@ export default function RegisterScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B141A',
+    backgroundColor: '#FFFFFF',
   },
   scrollContent: {
     flexGrow: 1,
@@ -192,27 +194,27 @@ const styles = StyleSheet.create({
     width: 68,
     height: 68,
     borderRadius: 34,
-    backgroundColor: '#1F2C34',
+    backgroundColor: '#F0F2F5',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 14,
   },
   title: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 26,
     fontWeight: '700',
   },
   subtitle: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 14,
     marginTop: 4,
   },
   errorContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#2E1D1D',
+    backgroundColor: '#FDE7E7',
     borderWidth: 1,
-    borderColor: '#2E1D1D',
+    borderColor: '#FDE7E7',
     borderRadius: 8,
     padding: 12,
     marginBottom: 16,
@@ -231,17 +233,17 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   label: {
-    color: '#E9EDEF',
+    color: '#111B21',
     fontSize: 13,
     fontWeight: '600',
   },
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1F2C34',
+    backgroundColor: '#F0F2F5',
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#222D34',
+    borderColor: '#E9EDEF',
     paddingHorizontal: 14,
   },
   inputIcon: {
@@ -249,12 +251,12 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    color: '#FFFFFF',
+    color: '#111B21',
     paddingVertical: 13,
     fontSize: 15,
   },
   submitButton: {
-    backgroundColor: '#00A884',
+    backgroundColor: '#008069',
     borderRadius: 8,
     paddingVertical: 15,
     flexDirection: 'row',
@@ -267,7 +269,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   submitButtonText: {
-    color: '#0B141A',
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '700',
   },
@@ -278,11 +280,11 @@ const styles = StyleSheet.create({
     marginTop: 24,
   },
   footerText: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 14,
   },
   loginLink: {
-    color: '#00A884',
+    color: '#008069',
     fontSize: 14,
     fontWeight: '700',
   },

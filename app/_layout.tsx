@@ -23,14 +23,14 @@ export default function RootLayout() {
       <Stack
         screenOptions={{
           headerStyle: {
-            backgroundColor: '#1F2C34',
+            backgroundColor: '#008069',
           },
           headerTintColor: '#FFFFFF',
           headerTitleStyle: {
             fontWeight: '700',
           },
           contentStyle: {
-            backgroundColor: '#0B141A',
+            backgroundColor: '#FFFFFF',
           },
           animation: 'fade',
         }}
@@ -77,6 +77,6 @@ export default function RootLayout() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B141A',
+    backgroundColor: '#FFFFFF',
   },
 });

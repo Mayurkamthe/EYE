@@ -283,10 +283,10 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body, html { width: 100%; height: 100%; overflow: hidden; background: #0B141A; }
+    body, html { width: 100%; height: 100%; overflow: hidden; background: #FFFFFF; }
     #videoContainer { position: relative; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; }
     video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-    #statusOverlay { position: absolute; top: 12px; left: 12px; color: #00A884; font-family: monospace; font-size: 11px; z-index: 10; background: rgba(0, 0, 0, 0.7); padding: 4px 8px; border-radius: 6px; }
+    #statusOverlay { position: absolute; top: 12px; left: 12px; color: #008069; font-family: monospace; font-size: 11px; z-index: 10; background: rgba(0, 0, 0, 0.7); padding: 4px 8px; border-radius: 6px; }
   </style>
   <script type="module">
     function post(type, payload = {}) {
@@ -396,16 +396,16 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
   const getBlinkClassification = () => {
     if (!isEyeClosed) return null;
     if (blinkDurationMs < shortBlinkMin) {
-      return { label: 'Natural Flutter...', color: '#8696A0' };
+      return { label: 'Natural Flutter...', color: '#667781' };
     }
     if (blinkDurationMs <= shortBlinkMax) {
-      return { label: 'DOT (•) Target', color: '#00A884' };
+      return { label: 'DOT (•) Target', color: '#008069' };
     }
     if (blinkDurationMs < longBlinkMin) {
-      return { label: 'Ambiguous Gap', color: '#00A884' };
+      return { label: 'Ambiguous Gap', color: '#008069' };
     }
     if (blinkDurationMs <= longBlinkMax) {
-      return { label: 'DASH (—) Target', color: '#00A884' };
+      return { label: 'DASH (—) Target', color: '#008069' };
     }
     return { label: 'Hold / Reset', color: '#EF4444' };
   };
@@ -440,7 +440,7 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
                     {pythonStatus === 'connected' ? (
                       <Wifi size={12} color="#22C55E" />
                     ) : pythonStatus === 'connecting' ? (
-                      <ActivityIndicator size="small" color="#00A884" />
+                      <ActivityIndicator size="small" color="#008069" />
                     ) : (
                       <WifiOff size={12} color="#EF4444" />
                     )}
@@ -465,7 +465,7 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
                   onPressIn={handleNativeBlinkPressIn}
                   onPressOut={handleNativeBlinkPressOut}
                 >
-                  <Eye size={20} color={isEyeClosed ? '#00A884' : '#00A884'} />
+                  <Eye size={20} color={isEyeClosed ? '#008069' : '#008069'} />
                   <Text style={styles.blinkTriggerText}>
                     {isEyeClosed
                       ? `BLINKING (${blinkDurationMs}ms)...`
@@ -500,11 +500,11 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
                 backgroundColor:
                   cameraMode === 'python_ml'
                     ? pythonStatus === 'connected'
-                      ? '#103529'
-                      : '#2E2A1B'
+                      ? '#D8F5E3'
+                      : '#FFF4CE'
                     : faceDetected || cameraMode === 'native'
-                    ? '#103529'
-                    : '#2E1D1D',
+                    ? '#D8F5E3'
+                    : '#FDE7E7',
               },
             ]}
           >
@@ -516,7 +516,7 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
                     cameraMode === 'python_ml'
                       ? pythonStatus === 'connected'
                         ? '#22C55E'
-                        : '#00A884'
+                        : '#008069'
                       : faceDetected || cameraMode === 'native'
                       ? '#22C55E'
                       : '#EF4444',
@@ -542,15 +542,15 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
                 styles.hudBadge,
                 {
                   backgroundColor: isEyeClosed
-                    ? '#2E2A1B'
-                    : '#222D34',
+                    ? '#FFF4CE'
+                    : '#E9EDEF',
                 },
               ]}
             >
               {isEyeClosed ? (
-                <EyeOff size={14} color="#00A884" />
+                <EyeOff size={14} color="#008069" />
               ) : (
-                <Eye size={14} color="#00A884" />
+                <Eye size={14} color="#008069" />
               )}
               <Text style={styles.hudBadgeText}>
                 {isEyeClosed ? `CLOSED (${blinkDurationMs}ms)` : `OPEN`}
@@ -566,7 +566,7 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
                 else setCameraMode('native');
               }}
             >
-              <Cpu size={13} color="#00A884" />
+              <Cpu size={13} color="#008069" />
               <Text style={styles.modeToggleText}>
                 {cameraMode === 'native'
                   ? 'Native'
@@ -611,7 +611,7 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
             ]}
             onPress={toggleCommunication}
           >
-            {isCommunicating ? <Square size={16} color="#FFF" /> : <Play size={16} color="#FFF" />}
+            {isCommunicating ? <Square size={16} color="#FFFFFF" /> : <Play size={16} color="#FFFFFF" />}
             <Text style={styles.modeButtonText}>
               {isCommunicating ? 'Stop' : 'Start'}
             </Text>
@@ -665,7 +665,7 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
             onPress={backspace}
             accessibilityLabel="Backspace"
           >
-            <Delete size={20} color="#8696A0" />
+            <Delete size={20} color="#667781" />
             <Text style={styles.actionBtnLabel}>Backspace</Text>
           </TouchableOpacity>
 
@@ -683,8 +683,8 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
             onPress={startCalibration}
             accessibilityLabel="Calibrate"
           >
-            <Sliders size={20} color="#00A884" />
-            <Text style={[styles.actionBtnLabel, { color: '#00A884' }]}>Calibrate</Text>
+            <Sliders size={20} color="#008069" />
+            <Text style={[styles.actionBtnLabel, { color: '#008069' }]}>Calibrate</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -700,7 +700,7 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
               }
             }}
           >
-            <Send size={18} color="#0B141A" />
+            <Send size={18} color="#FFFFFF" />
             <Text style={styles.sendButtonText}>Send</Text>
           </TouchableOpacity>
         </View>
@@ -712,7 +712,7 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B141A',
+    backgroundColor: '#FFFFFF',
   },
   cameraBox: {
     flex: 1.15,
@@ -728,7 +728,7 @@ const styles = StyleSheet.create({
   },
   webView: {
     flex: 1,
-    backgroundColor: '#0B141A',
+    backgroundColor: '#FFFFFF',
   },
   hudTopBar: {
     position: 'absolute',
@@ -759,7 +759,7 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   hudBadgeText: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -772,10 +772,10 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#222D34',
+    borderColor: '#E9EDEF',
   },
   modeToggleText: {
-    color: '#00A884',
+    color: '#008069',
     fontSize: 11,
     fontWeight: '700',
   },
@@ -789,14 +789,14 @@ const styles = StyleSheet.create({
     height: 200,
     borderRadius: 100,
     borderWidth: 2,
-    borderColor: '#222D34',
+    borderColor: '#E9EDEF',
     borderStyle: 'dashed',
   },
   reticleOpen: {
     borderColor: '#22C55E',
   },
   reticleClosed: {
-    borderColor: '#00A884',
+    borderColor: '#008069',
     borderWidth: 3,
     borderStyle: 'solid',
   },
@@ -822,10 +822,10 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#222D34',
+    borderColor: '#E9EDEF',
   },
   pythonStatusPillText: {
-    color: '#E9EDEF',
+    color: '#111B21',
     fontSize: 11,
     fontWeight: '600',
   },
@@ -840,16 +840,16 @@ const styles = StyleSheet.create({
     gap: 8,
     backgroundColor: 'rgba(0, 0, 0, 0.88)',
     borderWidth: 1.5,
-    borderColor: '#00A884',
+    borderColor: '#008069',
     paddingVertical: 12,
     borderRadius: 8,
   },
   blinkTriggerBtnPressed: {
-    backgroundColor: '#2E2A1B',
-    borderColor: '#00A884',
+    backgroundColor: '#FFF4CE',
+    borderColor: '#008069',
   },
   blinkTriggerText: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontWeight: '700',
     fontSize: 13,
   },
@@ -858,7 +858,7 @@ const styles = StyleSheet.create({
     bottom: 12,
     left: 16,
     right: 16,
-    backgroundColor: '#00A884',
+    backgroundColor: '#008069',
     padding: 12,
     borderRadius: 8,
     flexDirection: 'row',
@@ -867,7 +867,7 @@ const styles = StyleSheet.create({
     zIndex: 30,
   },
   calibrationTitle: {
-    color: '#0B141A',
+    color: '#FFFFFF',
     fontSize: 13,
     fontWeight: '600',
     flex: 1,
@@ -880,13 +880,13 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   cancelCalBtnText: {
-    color: '#FFF',
+    color: '#FFFFFF',
     fontSize: 12,
     fontWeight: '600',
   },
   decoderCard: {
     flex: 1,
-    backgroundColor: '#1F2C34',
+    backgroundColor: '#F0F2F5',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     padding: 18,
@@ -898,14 +898,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   sectionSubtitle: {
-    color: '#00A884',
+    color: '#008069',
     fontSize: 12,
     fontWeight: '600',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
   sectionTitle: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 17,
     fontWeight: '700',
     marginTop: 2,
@@ -927,7 +927,7 @@ const styles = StyleSheet.create({
     marginVertical: 8,
   },
   bufferLabel: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 12,
     marginBottom: 6,
     fontWeight: '500',
@@ -947,44 +947,44 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   dotPill: {
-    backgroundColor: '#00A884',
+    backgroundColor: '#008069',
   },
   dashPill: {
-    backgroundColor: '#00A884',
+    backgroundColor: '#008069',
   },
   morsePillText: {
-    color: '#0B141A',
+    color: '#FFFFFF',
     fontWeight: '900',
     fontSize: 16,
   },
   waitingMorseText: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 13,
     fontStyle: 'italic',
   },
   previewBox: {
-    backgroundColor: '#0B141A',
+    backgroundColor: '#FFFFFF',
     padding: 12,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#222D34',
+    borderColor: '#E9EDEF',
   },
   previewLabel: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 11,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     marginBottom: 4,
   },
   decodedText: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 18,
     fontWeight: '700',
     letterSpacing: 0.5,
     minHeight: 28,
   },
   placeholderText: {
-    color: '#667781',
+    color: '#8696A0',
     fontWeight: '400',
     fontStyle: 'italic',
   },
@@ -998,14 +998,14 @@ const styles = StyleSheet.create({
   iconActionButton: {
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#0B141A',
+    backgroundColor: '#FFFFFF',
     paddingVertical: 8,
     paddingHorizontal: 12,
     borderRadius: 8,
     flex: 1,
   },
   actionBtnLabel: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 11,
     fontWeight: '600',
     marginTop: 4,
@@ -1014,7 +1014,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#00A884',
+    backgroundColor: '#008069',
     paddingVertical: 12,
     paddingHorizontal: 18,
     borderRadius: 8,
@@ -1022,11 +1022,11 @@ const styles = StyleSheet.create({
     flex: 1.2,
   },
   sendButtonDisabled: {
-    backgroundColor: '#3B4A54',
+    backgroundColor: '#D1D7DB',
     opacity: 0.6,
   },
   sendButtonText: {
-    color: '#0B141A',
+    color: '#FFFFFF',
     fontWeight: '700',
     fontSize: 15,
   },

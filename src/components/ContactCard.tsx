@@ -26,7 +26,7 @@ export const ContactCard: React.FC<ContactCardProps> = ({
         <View
           style={[
             styles.onlineBadge,
-            { backgroundColor: isOnline ? '#22C55E' : '#8696A0' },
+            { backgroundColor: isOnline ? '#22C55E' : '#667781' },
           ]}
         />
       </View>
@@ -39,14 +39,14 @@ export const ContactCard: React.FC<ContactCardProps> = ({
         <Text style={styles.email} numberOfLines={1}>
           {contact.email}
         </Text>
-        <Text style={[styles.statusText, { color: isOnline ? '#22C55E' : '#8696A0' }]}>
+        <Text style={[styles.statusText, { color: isOnline ? '#22C55E' : '#667781' }]}>
           {isOnline ? 'Online now' : 'Offline'}
         </Text>
       </View>
 
       {/* Start Chat Action Button */}
       <View style={styles.actionButton}>
-        <MessageSquare size={18} color="#00A884" />
+        <MessageSquare size={18} color="#008069" />
       </View>
     </TouchableOpacity>
   );
@@ -54,14 +54,14 @@ export const ContactCard: React.FC<ContactCardProps> = ({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#1F2C34',
+    backgroundColor: '#F0F2F5',
     borderRadius: 8,
     padding: 14,
     marginVertical: 6,
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#222D34',
+    borderColor: '#E9EDEF',
   },
   avatarContainer: {
     position: 'relative',
@@ -71,12 +71,12 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: '#00A884',
+    backgroundColor: '#008069',
     justifyContent: 'center',
     alignItems: 'center',
   },
   avatarText: {
-    color: '#0B141A',
+    color: '#FFFFFF',
     fontSize: 20,
     fontWeight: '700',
   },
@@ -88,19 +88,19 @@ const styles = StyleSheet.create({
     height: 14,
     borderRadius: 7,
     borderWidth: 2,
-    borderColor: '#1F2C34',
+    borderColor: '#F0F2F5',
   },
   infoContainer: {
     flex: 1,
   },
   displayName: {
-    color: '#FFFFFF',
+    color: '#111B21',
     fontSize: 16,
     fontWeight: '700',
     marginBottom: 2,
   },
   email: {
-    color: '#8696A0',
+    color: '#667781',
     fontSize: 13,
     marginBottom: 2,
   },
@@ -112,7 +112,7 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 8,
-    backgroundColor: '#222D34',
+    backgroundColor: '#E9EDEF',
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 8,
