@@ -24,6 +24,7 @@ interface BlinkStoreState {
   openEarSamples: number[];
   closedEarSamples: number[];
   calibrationResult: CalibrationResult | null;
+  calibrationError: string | null;
 
   // Engine instance
   detector: BlinkDetector | null;
@@ -46,6 +47,15 @@ interface BlinkStoreState {
   cancelCalibration: () => void;
 }
 
+const MIN_SAMPLES = 8; // the Python mode only delivers a few frames a second
+const MIN_EYE_DIFFERENCE = 0.05;
+let collectFrom = 0;
+let calibrationTimers: ReturnType<typeof setTimeout>[] = [];
+const clearCalibrationTimers = () => {
+  calibrationTimers.forEach(clearTimeout);
+  calibrationTimers = [];
+};
+
 export const useBlinkStore = create<BlinkStoreState>((set, get) => ({
   faceDetected: false,
   isEyeClosed: false,
@@ -64,6 +74,7 @@ export const useBlinkStore = create<BlinkStoreState>((set, get) => ({
   openEarSamples: [],
   closedEarSamples: [],
   calibrationResult: null,
+  calibrationError: null,
 
   detector: null,
 
@@ -126,6 +137,7 @@ export const useBlinkStore = create<BlinkStoreState>((set, get) => ({
     set({ ear, faceDetected });
 
     if (isCalibrating) {
+      if (!faceDetected) return;
       if (calibrationStep === 'measuring_open') {
         get().recordOpenSample(ear);
       } else if (calibrationStep === 'measuring_closed') {
@@ -167,71 +179,71 @@ export const useBlinkStore = create<BlinkStoreState>((set, get) => ({
     }
   },
 
-  // Calibration routines
+  // Calibration routines. Each step is timed, with a short pause first so the
+  // user can react; samples are only kept while a face is detected.
   startCalibration: () => {
+    clearCalibrationTimers();
+    collectFrom = Date.now() + 1000;
     set({
       isCalibrating: true,
       calibrationStep: 'measuring_open',
       openEarSamples: [],
       closedEarSamples: [],
       calibrationResult: null,
+      calibrationError: null,
     });
+    calibrationTimers = [
+      setTimeout(() => {
+        collectFrom = Date.now() + 1500;
+        set({ calibrationStep: 'measuring_closed' });
+      }, 4000),
+      setTimeout(() => get().finishCalibration(), 8500),
+    ];
   },
 
   recordOpenSample: (sample) => {
-    const { openEarSamples } = get();
-    if (openEarSamples.length < 30) {
-      const updated = [...openEarSamples, sample];
-      set({ openEarSamples: updated });
-      if (updated.length >= 30) {
-        set({ calibrationStep: 'measuring_closed' });
-      }
-    }
+    if (Date.now() >= collectFrom) set({ openEarSamples: [...get().openEarSamples, sample] });
   },
 
   recordClosedSample: (sample) => {
-    const { closedEarSamples } = get();
-    if (closedEarSamples.length < 30) {
-      const updated = [...closedEarSamples, sample];
-      set({ closedEarSamples: updated });
-      if (updated.length >= 30) {
-        get().finishCalibration();
-      }
-    }
+    if (Date.now() >= collectFrom) set({ closedEarSamples: [...get().closedEarSamples, sample] });
   },
 
   finishCalibration: () => {
+    clearCalibrationTimers();
     const { openEarSamples, closedEarSamples, detector } = get();
+    const fail = (calibrationError: string) =>
+      set({ isCalibrating: false, calibrationStep: 'idle', calibrationError });
 
-    const avgOpen =
-      openEarSamples.length > 0
-        ? openEarSamples.reduce((a, b) => a + b, 0) / openEarSamples.length
-        : 0.32;
-    const avgClosed =
-      closedEarSamples.length > 0
-        ? closedEarSamples.reduce((a, b) => a + b, 0) / closedEarSamples.length
-        : 0.14;
+    if (openEarSamples.length < MIN_SAMPLES || closedEarSamples.length < MIN_SAMPLES) {
+      fail('Your face was not visible long enough. Nothing was changed.');
+      return;
+    }
 
-    const recommended = (avgOpen + avgClosed) / 2;
+    // Median, so a stray blink during a step does not skew the result
+    const median = (v: number[]) => [...v].sort((x, y) => x - y)[Math.floor(v.length / 2)];
+    const open = median(openEarSamples);
+    const closed = median(closedEarSamples);
+
+    if (open - closed < MIN_EYE_DIFFERENCE) {
+      fail('Open and closed eyes looked too similar. Nothing was changed.');
+      return;
+    }
 
     const result: CalibrationResult = {
-      naturalEarOpen: parseFloat(avgOpen.toFixed(3)),
-      naturalEarClosed: parseFloat(avgClosed.toFixed(3)),
-      recommendedThreshold: parseFloat(recommended.toFixed(3)),
+      naturalEarOpen: parseFloat(open.toFixed(3)),
+      naturalEarClosed: parseFloat(closed.toFixed(3)),
+      recommendedThreshold: parseFloat(((open + closed) / 2).toFixed(3)),
     };
 
-    // Update settings in store
     useSettingsStore.getState().updateSetting('earThreshold', result.recommendedThreshold);
     detector?.updateSettings({ earThreshold: result.recommendedThreshold });
 
-    set({
-      isCalibrating: false,
-      calibrationStep: 'completed',
-      calibrationResult: result,
-    });
+    set({ isCalibrating: false, calibrationStep: 'completed', calibrationResult: result });
   },
 
   cancelCalibration: () => {
+    clearCalibrationTimers();
     set({
       isCalibrating: false,
       calibrationStep: 'idle',

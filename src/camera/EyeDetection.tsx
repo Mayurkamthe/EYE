@@ -37,12 +37,15 @@ interface EyeDetectionProps {
   recipientName?: string;
   /** When true, automatically start communication mode once the camera is ready */
   autoStart?: boolean;
+  /** Start calibration as soon as a face is detected */
+  autoCalibrate?: boolean;
 }
 
 export const EyeDetection: React.FC<EyeDetectionProps> = ({
   onSendMessage,
   recipientName,
   autoStart = false,
+  autoCalibrate = false,
 }) => {
   const webViewRef = useRef<WebView>(null);
   const [visionLoaded, setVisionLoaded] = useState(false);
@@ -81,6 +84,7 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
     startCalibration,
     cancelCalibration,
     calibrationResult,
+    calibrationError,
   } = useBlinkStore();
 
   const {
@@ -98,6 +102,21 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
       requestPermission();
     }
   }, [cameraMode, permission?.granted]);
+
+  const hasAutoCalibratedRef = useRef(false);
+  useEffect(() => {
+    if (autoCalibrate && faceDetected && !hasAutoCalibratedRef.current) {
+      hasAutoCalibratedRef.current = true;
+      startCalibration();
+    }
+  }, [autoCalibrate, faceDetected, startCalibration]);
+
+  // Buzz on each step change: the user cannot read the screen with eyes closed
+  useEffect(() => {
+    if (Platform.OS !== 'web' && (calibrationStep === 'measuring_closed' || calibrationStep === 'completed')) {
+      Vibration.vibrate(300);
+    }
+  }, [calibrationStep]);
 
   // Press-and-hold timer for manual blink simulation on native camera view
   const pressStartRef = useRef<number>(0);
@@ -603,13 +622,21 @@ export const EyeDetection: React.FC<EyeDetectionProps> = ({
           </Text>
         )}
 
+        {!isCalibrating && (calibrationError || calibrationStep === 'completed') && (
+          <View style={styles.calibrationBanner}>
+            <Text style={styles.calibrationTitle}>
+              {calibrationError ?? `Calibrated. Threshold ${calibrationResult?.recommendedThreshold}`}
+            </Text>
+          </View>
+        )}
+
         {/* Calibration Banner if Active */}
         {isCalibrating && (
           <View style={styles.calibrationBanner}>
             <Text style={styles.calibrationTitle}>
               {calibrationStep === 'measuring_open'
                 ? 'Step 1/2: Look straight with eyes naturally open'
-                : 'Step 2/2: Keep eyes closed for 2 seconds'}
+                : 'Step 2/2: Close your eyes until the phone buzzes'}
             </Text>
             <TouchableOpacity style={styles.cancelCalBtn} onPress={cancelCalibration}>
               <Text style={styles.cancelCalBtnText}>Cancel</Text>

@@ -11,7 +11,7 @@ import { Check } from 'lucide-react-native';
 
 export default function EyeDetectionScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ chatId?: string; recipientId?: string }>();
+  const params = useLocalSearchParams<{ chatId?: string; recipientId?: string; calibrate?: string }>();
   const { user } = useAuthStore();
   const {
     activeRecipient,
@@ -42,6 +42,8 @@ export default function EyeDetectionScreen() {
     // 3) Cleanup: stop communication when leaving the screen
     return () => {
       stopCommunication();
+      useBlinkStore.getState().cancelCalibration();
+      useBlinkStore.setState({ faceDetected: false, calibrationError: null });
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -63,7 +65,7 @@ export default function EyeDetectionScreen() {
 
   // ─── AUTO-SHOW contact picker if no active chat ─────────────────────
   useEffect(() => {
-    if (!activeChat && !activeRecipient && user && !params.chatId) {
+    if (!activeChat && !activeRecipient && user && !params.chatId && !params.calibrate) {
       // No conversation selected — fetch contacts and show picker
       fetchContacts(user.uid).then(() => {
         setPickerVisible(true);
@@ -112,7 +114,8 @@ export default function EyeDetectionScreen() {
       <EyeDetection
         onSendMessage={handleSendMessage}
         recipientName={activeRecipient?.displayName}
-        autoStart
+        autoStart={!params.calibrate}
+        autoCalibrate={!!params.calibrate}
       />
 
       {/* Success Notification Toast */}

@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useRouter } from 'expo-router';
 import {
   View,
   Text,
@@ -15,7 +16,8 @@ import { Sliders, RotateCcw, Volume2, Vibrate, Eye, HelpCircle, Cpu, CheckCircle
 
 export default function SettingsScreen() {
   const settings = useSettingsStore();
-  const { startCalibration, calibrationResult } = useBlinkStore();
+  const router = useRouter();
+  const { calibrationResult } = useBlinkStore();
 
   const [shortMin, setShortMin] = useState(settings.shortBlinkMin.toString());
   const [shortMax, setShortMax] = useState(settings.shortBlinkMax.toString());
@@ -26,6 +28,11 @@ export default function SettingsScreen() {
   const [earThresh, setEarThresh] = useState(settings.earThreshold.toString());
   const [pyUrl, setPyUrl] = useState(settings.pythonServiceUrl || 'ws://10.0.2.2:8765/ws/blink');
   const [isTestingPy, setIsTestingPy] = useState(false);
+
+  // Calibration changes the threshold while this screen stays mounted
+  useEffect(() => {
+    setEarThresh(settings.earThreshold.toString());
+  }, [settings.earThreshold]);
 
   const handleTestPythonService = () => {
     setIsTestingPy(true);
@@ -147,7 +154,7 @@ export default function SettingsScreen() {
             </Text>
           </View>
         )}
-        <TouchableOpacity style={styles.calibrateButton} onPress={startCalibration}>
+        <TouchableOpacity style={styles.calibrateButton} onPress={() => router.push({ pathname: '/eye-detection', params: { calibrate: '1' } })}>
           <Sliders size={18} color="#FFFFFF" />
           <Text style={styles.calibrateButtonText}>Run Eye Calibration</Text>
         </TouchableOpacity>
