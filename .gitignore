@@ -45,3 +45,6 @@ example
 # secrets and compiled files
 .env
 __pycache__/
+
+# generated on first run
+ml-service/models/

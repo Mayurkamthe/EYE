@@ -39,6 +39,6 @@ class ConfigPayload(BaseModel):
 class HealthResponse(BaseModel):
     status: str = "healthy"
     model_loaded: bool = False
-    mediapipe_ready: bool = True
+    mediapipe_ready: bool = False
     version: str = "1.0.0"
 

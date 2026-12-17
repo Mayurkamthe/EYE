@@ -1,6 +1,7 @@
 import time
 import math
 import os
+import urllib.request
 import cv2
 import numpy as np
 from typing import Dict, Any, List, Optional, Tuple
@@ -17,6 +18,7 @@ except Exception:
 # Try loading new MediaPipe Tasks API if available
 HAS_MEDIAPIPE_TASKS = False
 try:
+    import mediapipe as mp
     from mediapipe.tasks.python import vision
     from mediapipe.tasks.python.core.base_options import BaseOptions
     HAS_MEDIAPIPE_TASKS = True
@@ -24,7 +26,38 @@ except Exception:
     HAS_MEDIAPIPE_TASKS = False
 
 
-MEDIAPIPE_AVAILABLE = HAS_MEDIAPIPE_SOLUTIONS or HAS_MEDIAPIPE_TASKS
+MODEL_URL = (
+    "https://storage.googleapis.com/mediapipe-models/face_landmarker/"
+    "face_landmarker/float16/1/face_landmarker.task"
+)
+MODEL_PATH = os.path.join(
+    os.path.dirname(os.path.dirname(__file__)), "models", "face_landmarker.task"
+)
+
+
+_download_failed = False  # do not retry on every new connection
+
+
+def ensure_face_model() -> bool:
+    """Download the face landmark model on first use."""
+    if os.path.exists(MODEL_PATH):
+        return True
+    global _download_failed
+    if _download_failed:
+        return False
+    partial = MODEL_PATH + ".part"
+    try:
+        os.makedirs(os.path.dirname(MODEL_PATH), exist_ok=True)
+        print("[EyeDetector] Downloading face landmark model...")
+        with urllib.request.urlopen(MODEL_URL, timeout=30) as res, open(partial, "wb") as out:
+            out.write(res.read())
+        os.replace(partial, MODEL_PATH)
+        return True
+    except Exception as e:
+        print(f"[EyeDetector] Could not download the face model: {e}")
+        print("[EyeDetector] Detection will be unreliable. Restart once you are online.")
+        _download_failed = True
+        return False
 
 
 class EyeDetector:
@@ -64,12 +97,10 @@ class EyeDetector:
             except Exception:
                 self.mp_face_mesh = None
 
-        # 2. Try MediaPipe tasks if model exists
+        # 2. Try MediaPipe tasks
         if not self.mp_face_mesh and HAS_MEDIAPIPE_TASKS:
-            model_path = os.path.join(
-                os.path.dirname(os.path.dirname(__file__)), "models", "face_landmarker.task"
-            )
-            if os.path.exists(model_path):
+            model_path = MODEL_PATH
+            if ensure_face_model():
                 try:
                     options = vision.FaceLandmarkerOptions(
                         base_options=BaseOptions(model_asset_path=model_path),
@@ -211,8 +242,24 @@ class EyeDetector:
             except Exception:
                 face_detected = False
 
-        # 2. OpenCV Adaptive fallback if MediaPipe not loaded or didn't detect
-        if not face_detected:
+        elif self.mp_landmarker:
+            try:
+                rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+                res = self.mp_landmarker.detect(
+                    mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
+                )
+                if res.face_landmarks:
+                    lms = res.face_landmarks[0]
+                    right_ear = self._compute_ear_from_landmarks(lms, self.RIGHT_EYE_INDICES, w, h)
+                    left_ear = self._compute_ear_from_landmarks(lms, self.LEFT_EYE_INDICES, w, h)
+                    raw_ear = (left_ear + right_ear) / 2.0
+                    face_detected = True
+            except Exception as e:
+                print(f"[EyeDetector] Landmark detection failed: {e}")
+
+        # 3. OpenCV fallback only when MediaPipe is unavailable. If MediaPipe
+        # sees no face, guessing from skin colour would invent blinks.
+        else:
             raw_ear, left_ear, right_ear, face_detected = self._opencv_ear_estimation(frame)
 
         # Exponential moving average filter
@@ -247,3 +294,5 @@ class EyeDetector:
                 self.mp_face_mesh.close()
             except Exception:
                 pass
+        if self.mp_landmarker:
+            self.mp_landmarker.close()

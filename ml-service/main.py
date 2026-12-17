@@ -1,3 +1,4 @@
+import asyncio
 import hmac
 import os
 import json
@@ -11,7 +12,7 @@ import uvicorn
 
 from app.models import HealthResponse, FramePayload, ConfigPayload, BlinkMetrics
 from app.frame_processor import preprocess_frame
-from app.eye_detector import EyeDetector, MEDIAPIPE_AVAILABLE
+from app.eye_detector import EyeDetector
 from app.blink_classifier import BlinkClassifier
 
 TOKEN = os.getenv("ML_TOKEN", "")
@@ -60,7 +61,7 @@ def health():
     return HealthResponse(
         status="healthy",
         model_loaded=(classifier is not None and classifier.ml_model is not None),
-        mediapipe_ready=MEDIAPIPE_AVAILABLE,
+        mediapipe_ready=(detector is not None and detector.engine_name.startswith("mediapipe")),
         version="1.0.0",
     )
 
@@ -156,7 +157,8 @@ async def websocket_blink_stream(websocket: WebSocket):
                     continue
 
                 # Run computer vision detection
-                metrics = detector.process_frame(frame, timestamp_ms=ts)
+                # Off the event loop, so one slow frame does not stall other clients
+                metrics = await asyncio.to_thread(detector.process_frame, frame, ts)
 
                 # Run blink classification
                 classification = classifier.process(metrics)

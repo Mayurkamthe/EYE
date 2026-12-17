@@ -42,12 +42,27 @@ class BlinkClassifier:
             os.path.dirname(os.path.dirname(__file__)), "models", "blink_model.joblib"
         )
         target_path = model_path or default_model_path
-        if JOBLIB_AVAILABLE and os.path.exists(target_path):
-            try:
-                self.ml_model = joblib.load(target_path)
-                print(f"[BlinkClassifier] Loaded ML model from {target_path}")
-            except Exception as e:
-                print(f"[BlinkClassifier] Failed to load ML model: {e}")
+        if JOBLIB_AVAILABLE:
+            self.ml_model = self._load_or_train(target_path)
+
+    @staticmethod
+    def _load_or_train(path: str):
+        """
+        Saved models only load with the scikit-learn version that wrote them,
+        so train one locally when it is missing or unreadable.
+        """
+        try:
+            return joblib.load(path)
+        except Exception as e:
+            print(f"[BlinkClassifier] No usable model ({e}). Training one...")
+        try:
+            from train.train_classifier import train_and_save
+
+            train_and_save()
+            return joblib.load(path)
+        except Exception as e:
+            print(f"[BlinkClassifier] Training failed, using timing rules: {e}")
+            return None
 
     def update_config(self, **kwargs):
         if "short_blink_min" in kwargs and kwargs["short_blink_min"] is not None:

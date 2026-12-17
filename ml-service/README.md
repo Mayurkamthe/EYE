@@ -104,3 +104,7 @@ You can configure this endpoint right from the app's **Settings Screen** or dire
 ## Network access
 
 The service listens on `127.0.0.1` by default, which works with the Android emulator (`ws://10.0.2.2:8765/ws/blink`). For a physical phone, set `ML_HOST=0.0.0.0` and `ML_TOKEN=<long random value>`, then use `ws://<PC-IP>:8765/ws/blink?token=<value>` in the app settings.
+
+## Models
+
+The face landmark model is downloaded to `models/` on first start, so the first run needs internet. Check `/health`: `mediapipe_ready` should be `true`. The blink classifier is trained locally if it is missing or was saved by a different scikit-learn version.
